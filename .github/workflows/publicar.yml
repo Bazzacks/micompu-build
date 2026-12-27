@@ -1,0 +1,29 @@
+# Publica la página en Firebase Hosting cada vez que se sube un cambio a main.
+# Antes de publicar baja los precios que ya están en línea, para no reemplazarlos por los del repositorio.
+name: Publicar en Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: firebase-deploy
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Usar los precios que ya están publicados
+        run: |
+          mkdir -p tmp_data
+          ok=1
+          for f in meta cpu gpu mb ram sto psu case cool fan; do
+            curl -fsS "https://micompu-build.web.app/data/$f.json" -o "tmp_data/$f.json" || ok=0
+          done
+          if [ "$ok" = 1 ]; then cp tmp_data/*.json public/data/; echo "Precios en línea conservados"; else echo "Sin precios en línea: se usan los del repositorio"; fi
+          rm -rf tmp_data
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MICOMPU_BUILD }}
+          channelId: live
+          projectId: micompu-build

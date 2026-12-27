@@ -1,0 +1,24 @@
+rules_version = '2';
+// MiCompu Build: la página solo puede CREAR avisos de piezas faltantes.
+// Nadie puede leerlos, cambiarlos ni borrarlos desde la página; se revisan en la consola de Firebase.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reportes/{id} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['cat', 'brand', 'model', 'info', 'why', 'ts'])
+        && request.resource.data.keys().hasAll(['cat', 'brand', 'model', 'info', 'why', 'ts'])
+        && request.resource.data.cat in ['cpu', 'gpu', 'mb', 'ram', 'sto', 'psu', 'case', 'cool', 'fan', 'otro']
+        && request.resource.data.model is string
+        && request.resource.data.model.size() >= 2 && request.resource.data.model.size() <= 160
+        && request.resource.data.brand is string && request.resource.data.brand.size() <= 80
+        && request.resource.data.info is string && request.resource.data.info.size() <= 1000
+        && request.resource.data.why in ['La tengo en mi PC', 'La quiero comprar', 'La vi en una tienda']
+        && request.resource.data.ts is timestamp
+        && request.resource.data.ts > request.time - duration.value(10, 'm')
+        && request.resource.data.ts < request.time + duration.value(10, 'm');
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
