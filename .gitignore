@@ -4,3 +4,7 @@ __pycache__/
 .firebase/
 firebase-debug.log
 node_modules/
+# claves de cuentas de servicio: nunca al repositorio
+*firebase-adminsdk*.json
+*service-account*.json
+micompu-build-*.json
