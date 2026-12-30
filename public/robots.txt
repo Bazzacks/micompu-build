@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /vendor/
+
+Sitemap: https://micompu-build.web.app/sitemap.xml
