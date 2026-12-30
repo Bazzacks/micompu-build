@@ -1,0 +1,17 @@
+# Revisa una vez por semana los enlaces de la página y una muestra de enlaces de tiendas.
+# El resultado queda en el resumen de la ejecución (pestaña Actions); falla solo si hay enlaces internos rotos.
+name: Revisar enlaces
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/revisar_enlaces.py --muestra 60 | tee -a "$GITHUB_STEP_SUMMARY"
