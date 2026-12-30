@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1318">
+<meta name="theme-color" content="#0c0717">
 <meta name="description" content="Arma tu PC con revisión de compatibilidad, FPS estimados y precios actualizados de tiendas chilenas. Genera equipos por presupuesto o descubre qué mejorar en el PC que ya tienes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MiCompu Build">
@@ -17,12 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1014;--panel:#151a21;--panel2:#1c232c;--line:#2a333f;--txt:#e6ebf1;--mut:#8a96a6;--acc:#4ade80;--acc2:#22d3ee;--warn:#fbbf24;--err:#f87171;--info:#60a5fa;--r:12px}
+:root{--bg:#0c0717;--panel:#160e26;--panel2:#20163a;--line:#352752;--txt:#f6eeff;--mut:#a998c4;--acc:#ff4fa3;--acc2:#2de2e6;--acc3:#ff9a3c;--warn:#ffbf47;--err:#ff5d73;--info:#7aa2ff;--ok:#4ade80;--grad:linear-gradient(100deg,#ff4fa3 0%,#ff7a59 55%,#ffc24b 100%);--r:12px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:radial-gradient(1100px 520px at 0% -8%,rgba(255,79,163,.20),transparent 60%),radial-gradient(900px 480px at 100% -6%,rgba(45,226,230,.13),transparent 60%),radial-gradient(1200px 700px at 50% 120%,rgba(255,154,60,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--txt);font:14px/1.5 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:#0f1318;position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:700}.logo span{color:var(--acc)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#ff4fa3,#ff9a3c,#2de2e6) 1;background:rgba(12,7,23,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:700}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{font:500 12px Inter;color:var(--mut);margin-left:8px}
 .tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:10px}
 .tabs button{background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;font:600 14px Inter}
@@ -49,12 +49,12 @@ main{max-width:1320px;margin:0 auto;padding:20px 24px 60px}
 .stat b{display:block;font:700 20px "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .stat small{color:var(--mut)}
 .issue{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;margin-bottom:6px;background:var(--panel2);border-left:3px solid}
-.issue.err{border-color:var(--err)}.issue.warn{border-color:var(--warn)}.issue.ok{border-color:var(--acc)}.issue.info{border-color:var(--info)}
+.issue.err{border-color:var(--err)}.issue.warn{border-color:var(--warn)}.issue.ok{border-color:var(--ok)}.issue.info{border-color:var(--info)}
 .issue .ic{font-weight:700;width:16px}
-.issue.err .ic{color:var(--err)}.issue.warn .ic{color:var(--warn)}.issue.ok .ic{color:var(--acc)}.issue.info .ic{color:var(--info)}
+.issue.err .ic{color:var(--err)}.issue.warn .ic{color:var(--warn)}.issue.ok .ic{color:var(--ok)}.issue.info .ic{color:var(--info)}
 .issue div{flex:1}
 .est{color:var(--mut);font-size:12px}
-.btn{background:var(--acc);color:#06210f;border:0;border-radius:8px;padding:7px 12px;font:600 13px Inter;cursor:pointer;white-space:nowrap}
+.btn{background:var(--grad);color:#2a0717;box-shadow:0 4px 18px -6px rgba(255,79,163,.7);border:0;border-radius:8px;padding:7px 12px;font:600 13px Inter;cursor:pointer;white-space:nowrap}
 .btn.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
 .btn.sm{padding:4px 9px;font-size:12px}
 .gauge{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--acc) 45%,var(--acc) 55%,var(--warn));position:relative;margin:10px 0 6px}
@@ -99,7 +99,7 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;f
 .disc{color:var(--mut);font-size:12px;margin-top:24px;line-height:1.6}
 .disc a{color:var(--acc2)}
 .hide{display:none!important}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:#06210f;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:30}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--grad);color:#2a0717;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
 /* selector */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:20}
@@ -160,15 +160,15 @@ textarea{width:100%;background:var(--panel2);color:var(--txt);border:1px solid v
 .usec h4{margin:0 0 6px;font:600 15px "Space Grotesk",system-ui,sans-serif;display:flex;gap:10px;align-items:center}
 .usec p{margin:4px 0 8px}
 .ubadge{font:600 11px Inter;padding:2px 8px;border-radius:20px;background:var(--panel2)}
-.ubadge.ok{color:var(--acc)}.ubadge.warn{color:var(--warn)}.ubadge.err{color:var(--err)}
+.ubadge.ok{color:var(--ok)}.ubadge.warn{color:var(--warn)}.ubadge.err{color:var(--err)}
 .uopt{display:flex;justify-content:space-between;gap:14px;padding:9px 10px;margin:6px 0;background:var(--panel2);border-radius:8px}
 .uopt small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.uopt .r{text-align:right;white-space:nowrap}.uopt .r b{display:block}.uopt .r span{color:var(--acc);font-size:13px}
+.uopt .r{text-align:right;white-space:nowrap}.uopt .r b{display:block}.uopt .r span{color:var(--ok);font-size:13px}
 .utab td:first-child{color:var(--mut);width:140px}
 .ucombo{border-color:var(--acc)}
 .uprio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .uprio label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer;font-size:14px;color:var(--txt);font-weight:500;margin:0!important}
-.uprio label.on{border-color:var(--acc);background:#16241c}
+.uprio label.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
 .uprio input{width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto}
 .ubadge.prio{color:#facc15}
 .ubr{margin-top:8px;padding:10px;background:var(--panel2);border-radius:8px}
@@ -176,7 +176,7 @@ textarea{width:100%;background:var(--panel2);color:var(--txt);border:1px solid v
 .ubchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
 .ubchips small{min-width:70px;font-size:12px}
 .bchip{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-size:13px;cursor:pointer;color:var(--txt);font-weight:500;margin:0!important;min-height:0!important}
-.bchip.on{border-color:var(--acc);color:var(--acc);background:#16241c}
+.bchip.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
 .bchip input{display:none}
 select.bmore{padding:4px 8px;font-size:13px;border-radius:20px;height:auto;width:auto!important;min-width:0}
 .usec.prio{border-left:3px solid #facc15;padding-left:12px;margin-left:-15px}
@@ -236,7 +236,7 @@ a.btn{text-decoration:none;display:inline-block}
 .pm{font-size:13px}.pm th,.pm td{text-align:center;padding:5px 4px}.pm td:first-child,.pm th:first-child{text-align:left}
 .pm td span{font-size:11px}
 .pm td[data-t]{cursor:pointer}
-.st-ok{color:var(--acc)}.st-cpu{color:var(--warn)}.st-gpu{color:var(--info)}
+.st-ok{color:var(--ok)}.st-cpu{color:var(--warn)}.st-gpu{color:var(--info)}
 .rel{background:var(--panel2);border-radius:10px;padding:12px;margin:8px 0}
 .rel h5{margin:0;font:600 14px "Space Grotesk",system-ui,sans-serif;display:flex;justify-content:space-between;gap:10px}
 .rel .ri{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
@@ -247,7 +247,7 @@ a.btn{text-decoration:none;display:inline-block}
 .mchoice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 .mbig,.mcard,.wopt{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:20px;color:var(--txt);text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
 .mbig:hover,.mcard:hover,.wopt:hover{border-color:#4b5869;transform:translateY(-1px)}
-.mbig.on,.wopt.on{border-color:var(--acc);background:#16241c}
+.mbig.on,.wopt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
 .mbig b,.mcard b,.wopt b{font:700 17px "Space Grotesk",system-ui,sans-serif}
 .mbig span:last-child,.mcard span:last-child,.wopt span:last-child{color:var(--mut);font-size:14px}
 .mi{font-size:30px;line-height:1}
@@ -297,7 +297,7 @@ body.mobile .logo{font-size:20px;flex:1 1 100%}
 body.mobile .logo small{display:block;margin:2px 0 0;font-size:11px}
 body.mobile .cur{font-size:12px;flex:1 1 100%}
 body.mobile .cur select,body.mobile .cur input{padding:5px 8px;font-size:14px}
-body.mobile .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0f1318;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+body.mobile .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(12,7,23,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 body.mobile .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px}
 body.mobile .tabs svg,body.mobile .tabs .sm{display:block}
 body.mobile .tabs .lg{display:none}
@@ -392,6 +392,37 @@ body.mobile .pm{font-size:12px}
 body.mobile .toast{bottom:calc(130px + env(safe-area-inset-bottom));width:calc(100% - 40px);text-align:center}
 /* respaldo sin JS: pantallas angostas */
 @media (max-width:760px){ body:not(.desktop) .row{grid-template-columns:minmax(0,1fr) auto} body:not(.desktop) .row .pick{grid-column:1/3} body:not(.desktop) .opt{grid-template-columns:1fr auto} }
+
+/* ---- toques de atardecer neón ---- */
+.tabs{background:rgba(32,22,58,.7);border:1px solid var(--line)}
+.tabs button.on{background:var(--grad);color:#2a0717}
+body.mobile .tabs button.on{background:none;color:var(--acc)}
+.card{background:linear-gradient(180deg,rgba(32,22,58,.55),rgba(22,14,38,.9));border-color:var(--line)}
+.mq h1{background:linear-gradient(100deg,#fff 0%,#ffd3ea 40%,#ff9a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mh{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mbig,.mcard{position:relative;overflow:hidden}
+.mbig:hover,.mcard:hover{border-color:var(--acc);box-shadow:0 10px 30px -14px rgba(255,79,163,.65)}
+.mbig.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 12px 34px -14px rgba(255,79,163,.8)}
+.mart{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;flex:none;margin-bottom:6px;box-shadow:0 10px 26px -10px rgba(255,79,163,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.mart svg{width:46px;height:46px}
+.mcard .mart{width:60px;height:60px;border-radius:16px}.mcard .mart svg{width:36px;height:36px}
+.ga{background:linear-gradient(135deg,#ff4fa3,#ff7a59 60%,#ffc24b)}
+.gb{background:linear-gradient(135deg,#7b5cff,#ff4fa3)}
+.gc{background:linear-gradient(135deg,#2de2e6,#7b5cff)}
+.gd{background:linear-gradient(135deg,#ff9a3c,#ff4fa3)}
+.gstep{position:absolute;top:12px;right:14px;font:700 12px "Space Grotesk",system-ui,sans-serif;color:var(--mut)}
+/* ---- íconos de piezas en el armador ---- */
+.row{grid-template-columns:120px minmax(0,1fr) 92px}
+.pick{display:flex;align-items:center;gap:10px;text-align:left}
+.pico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--grad);box-shadow:0 6px 16px -8px rgba(255,79,163,.8)}
+.pick.empty .pico{background:var(--panel2);box-shadow:none;border:1px dashed var(--line)}
+.pick.empty .pico svg{stroke:var(--mut)}
+.pico svg{width:24px;height:24px;stroke:#2a0717;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pname{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pname b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.brand{align-self:flex-start;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--bc,var(--line));color:var(--bc,var(--mut));background:color-mix(in srgb,var(--bc,#888) 14%,transparent)}
+.bempty{background:linear-gradient(135deg,rgba(255,79,163,.14),rgba(45,226,230,.10));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bempty p{margin:0;flex:1;min-width:220px}
 </style>
 </head>
 <body>
@@ -778,9 +809,31 @@ const fps3=(kind,x)=>{ const f=scoreOf(kind,x); return `${f[1080]} / ${f[1440]} 
 const perfOf=(c,x,res=RES)=>c==='cpu'||c==='gpu'?scoreOf(c,x)[res]:c==='ram'?x.cap:c==='sto'?x.cap/1000:c==='psu'?x.w:c==='cool'?x.tdp:c==='fan'?(x.cfm?Math.round(x.cfm*x.pk):null):null;
 const perfLbl={cpu:'FPS',gpu:'FPS',ram:'GB',sto:'TB',psu:'W',cool:'W',mb:'',case:'',fan:'CFM'};
 
+const PICO={
+ cpu:'<svg viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 8v5M24 8v5M30 8v5M18 35v5M24 35v5M30 35v5M8 18h5M8 24h5M8 30h5M35 18h5M35 24h5M35 30h5"/></svg>',
+ gpu:'<svg viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="18" rx="3"/><circle cx="17" cy="23" r="5"/><circle cx="31" cy="23" r="5"/><path d="M9 32v5M14 32v3M19 32v3M24 32v3M5 14V10"/></svg>',
+ mb:'<svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="11" height="11" rx="1.5"/><path d="M30 12v14M34 12v14M13 31h22M13 36h16"/></svg>',
+ ram:'<svg viewBox="0 0 48 48"><path d="M4 16h40v14H26l-2 3-2-3H4z"/><rect x="8" y="19" width="6" height="7" rx="1"/><rect x="17" y="19" width="6" height="7" rx="1"/><rect x="26" y="19" width="6" height="7" rx="1"/><rect x="35" y="19" width="5" height="7" rx="1"/></svg>',
+ sto:'<svg viewBox="0 0 48 48"><rect x="5" y="17" width="38" height="14" rx="2.5"/><rect x="11" y="20.5" width="9" height="7" rx="1"/><rect x="23" y="20.5" width="9" height="7" rx="1"/><path d="M38 20.5v7M43 24h0"/></svg>',
+ psu:'<svg viewBox="0 0 48 48"><rect x="6" y="11" width="36" height="26" rx="3"/><circle cx="20" cy="24" r="7.5"/><path d="M20 16.5v15M12.5 24h15"/><path d="M33 18l-3 6h5l-3 6"/></svg>',
+ case:'<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><rect x="17" y="9" width="14" height="20" rx="1.5"/><circle cx="24" cy="36" r="2.5"/><path d="M17 41h3M28 41h3"/></svg>',
+ cool:'<svg viewBox="0 0 48 48"><path d="M8 12h32M8 17h32M8 22h32M8 27h32M8 32h32"/><path d="M14 36v6M34 36v6M14 8v4M34 8v4"/><circle cx="24" cy="22" r="6"/></svg>',
+ fan:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="3.5"/><path d="M24 20.5c0-6 3-11 9-11-1 6-4 9-9 11M27.4 25.6c5 3 8 8 4.6 13-4.4-4-5-8-4.6-13M20.6 25.6c-5 3-10.5 3.4-13-1.6 5.6-1.8 9.6-.8 13 1.6"/></svg>'};
+const PBRANDS=[['AMD','#ff6b6b'],['NVIDIA','#7ee07a'],['Intel','#5ab4ff'],['Kingston','#ff6b6b'],['Corsair','#ffd34d'],['G.Skill','#ff8f6b'],['Crucial','#6bc8ff'],['ADATA','#ff6b9d'],['XPG','#ff6b9d'],['TeamGroup','#ffd34d'],['T-Force','#ffd34d'],['Patriot','#ff6b6b'],['Lexar','#8ac7ff'],['Samsung','#6b9dff'],['Western Digital','#9ad0ff'],['WD','#9ad0ff'],['Seagate','#7ee07a'],['Kioxia','#ff8fb8'],['Hiksemi','#ff8f6b'],['Netac','#7ad6ff'],['ASUS','#c3b4ff'],['ROG','#ff6b6b'],['MSI','#ff6b6b'],['Gigabyte','#ffa64d'],['Aorus','#ffa64d'],['ASRock','#8fd0ff'],['Zotac','#ffd34d'],['PNY','#7ee07a'],['XFX','#ff6b6b'],['Sapphire','#6b9dff'],['PowerColor','#ff6b6b'],['EVGA','#8fd0ff'],['Cooler Master','#b89bff'],['NZXT','#c3b4ff'],['Lian Li','#d8d8e8'],['Thermaltake','#ff8f6b'],['be quiet!','#ffd34d'],['Deepcool','#6bd8ff'],['Noctua','#d8b48f'],['Arctic','#7ad6ff'],['Seasonic','#a0e0a0'],['Antec','#ff8f6b'],['Fractal','#d8d8e8'],['Phanteks','#b89bff'],['Montech','#7ad6ff'],['Aerocool','#7ad6ff'],['Cougar','#ffa64d'],['Gamemax','#ff8f6b'],['Redragon','#ff6b6b'],['Xigmatek','#7ad6ff'],['Lenovo','#ff6b6b'],['Toshiba','#ff6b6b']];
+function brandsOf(c,x){
+  const out=[]; const n=(x.n||'').replace(/^\d+ × /,'');
+  if((c==='cpu'||c==='gpu')&&x.b) out.push(x.b);
+  const w=n.toLowerCase(); const f=PBRANDS.find(([b])=>w.startsWith(b.toLowerCase()+' ')||w.startsWith(b.toLowerCase()+'-'));
+  if(f&&!out.some(o=>o.toLowerCase()===f[0].toLowerCase())) out.push(f[0]);
+  else if(!f&&c!=='cpu'&&c!=='gpu'){ const fw=n.split(/\s+/)[0]; if(fw&&fw.length>1&&!/^\d/.test(fw)) out.push(fw); }
+  return out.slice(0,2);
+}
+const brandChip=b=>{ const f=PBRANDS.find(([x])=>x.toLowerCase()===b.toLowerCase()); return `<span class="brand"${f?` style="--bc:${f[1]}"`:''}>${esc(b)}</span>`; };
 function renderParts(){
-  $('parts').innerHTML=CATS.map(([c,l])=>{ const sel=get(B,c);
-    return `<div class="row"><label>${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button>${QK[c]&&sel?`<br><select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}">${sel?esc(sel.n):(c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…')}</button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar">✕</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
+  const none=!CATS.some(([c])=>get(B,c));
+  $('parts').innerHTML=(none?`<div class="bempty"><p><b>Tu armado está vacío.</b> Elige cada pieza tocando su casilla, o deja que te armemos uno.</p><button class="btn sm" data-goto="g">Generar por presupuesto</button><button class="btn sec sm" data-goto="w">Paso a paso</button></div>`:'')+CATS.map(([c,l])=>{ const sel=get(B,c);
+    return `<div class="row"><label>${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button>${QK[c]&&sel?`<br><select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar">✕</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
+  $('parts').querySelectorAll('[data-goto]').forEach(bt=>bt.onclick=()=>goSection(bt.dataset.goto));
   $('parts').querySelectorAll('[data-tog]').forEach(bt=>bt.onclick=()=>{OPEN[bt.dataset.tog]=!OPEN[bt.dataset.tog]; renderParts();});
   $('parts').querySelectorAll('.pick').forEach(bt=>bt.onclick=()=>openPicker(bt.dataset.c));
   $('parts').querySelectorAll('.hlp').forEach(bt=>bt.onclick=e=>{ e.preventDefault(); showHelp(bt.dataset.h); });
@@ -5874,24 +5927,25 @@ let MODE=null; try{ MODE=localStorage.getItem('armapc-modo'); }catch(e){}
 function setMode(m){ MODE=m; try{ localStorage.setItem('armapc-modo',m); }catch(e){} document.body.classList.toggle('nuevo',m==='nuevo'); document.body.classList.toggle('experto',m==='experto'); renderMenu(); }
 const ICON_HOME='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>';
 
+const MART={nuevo:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="28" width="22" height="14" rx="3"/><path d="M18 42v3M24 42v3M30 42v3M18 25v3M30 25v3"/><path d="M24 28V16"/><path d="M24 19c0-6 5-10 12-10 0 7-5 10-12 10z" fill="rgba(255,255,255,.25)"/><path d="M24 22c0-5-4-8-10-8 0 6 4 8 10 8z" fill="rgba(255,255,255,.25)"/></svg>',experto:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 7a9 9 0 0 0-8 12L8 33a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 3-5-5 3-6z"/><circle cx="35" cy="35" r="6"/><path d="M35 26v3M35 41v3M26 35h3M41 35h3"/></svg>',a:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11c6-2 12-1 18 3 6-4 12-5 18-3v27c-6-2-12-1-18 3-6-4-12-5-18-3z"/><path d="M24 14v27"/><rect x="11" y="19" width="8" height="8" rx="1.5"/><path d="M29 20h8M29 25h8M29 30h6M11 32h8"/></svg>',w:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="18" height="34" rx="3"/><rect x="13" y="13" width="10" height="13" rx="1.5"/><circle cx="18" cy="35" r="2.2"/><path d="M36 9v8M32 13h8M38 25v6M35 28h6M33 36v4M31 38h4"/></svg>',u:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="20" width="20" height="20" rx="3"/><rect x="14" y="25" width="10" height="10" rx="1.5"/><path d="M14 16v4M24 16v4M14 40v4M24 40v4"/><path d="M38 30V8M31 15l7-7 7 7"/></svg>',c:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="12"/><path d="M29 29l11 11"/><rect x="14" y="16" width="12" height="8" rx="1.5"/><path d="M16 16v-2M20 16v-2M24 16v-2"/></svg>',b:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="18" height="34" rx="3"/><rect x="11" y="12" width="10" height="12" rx="1.5"/><circle cx="16" cy="34" r="2"/><path d="M37 14a6 6 0 0 0-5 8l-6 6a2.5 2.5 0 0 0 4 4l6-6a6 6 0 0 0 8-5l-4 2-3-3 2-4z"/></svg>',g:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h20M8 24h12M8 34h24"/><circle cx="32" cy="14" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="36" cy="34" r="4"/><path d="M38 6l1.5 3 3 1.5-3 1.5L38 15l-1.5-3-3-1.5 3-1.5z"/></svg>'};
 function renderMenu(){
-  const opt=(id,ic,t,d)=>`<button class="mcard" data-go="${id}"><span class="mi">${ic}</span><b>${t}</b><span>${d}</span></button>`;
+  const opt=(id,g,t,d,n)=>`<button class="mcard" data-go="${id}">${n?`<span class="gstep">${n}</span>`:''}<span class="mart ${g}">${MART[id]}</span><b>${t}</b><span>${d}</span></button>`;
   const q=`<div class="mq"><h1>¿Qué tanto sabes de computadores?</h1><p class="muted">Así adaptamos MiCompu Build a ti. Puedes cambiarlo cuando quieras.</p>
     <div class="mchoice">
-      <button class="mbig ${MODE==='nuevo'?'on':''}" data-mode="nuevo"><span class="mi">🌱</span><b>Soy nuevo o sé poco</b><span>Te guiamos paso a paso con preguntas simples y te explicamos para qué sirve cada pieza.</span></button>
-      <button class="mbig ${MODE==='experto'?'on':''}" data-mode="experto"><span class="mi">🛠️</span><b>Ya sé cómo funcionan los componentes</b><span>Ve directo al armador, al catálogo con especificaciones y a las herramientas avanzadas.</span></button>
+      <button class="mbig ${MODE==='nuevo'?'on':''}" data-mode="nuevo"><span class="mart ga">${MART.nuevo}</span><b>Soy nuevo o sé poco</b><span>Te guiamos paso a paso con preguntas simples y te explicamos para qué sirve cada pieza.</span></button>
+      <button class="mbig ${MODE==='experto'?'on':''}" data-mode="experto"><span class="mart gc">${MART.experto}</span><b>Ya sé cómo funcionan los componentes</b><span>Ve directo al armador, al catálogo con especificaciones y a las herramientas avanzadas.</span></button>
     </div></div>`;
   const nuevo=`<h2 class="mh">¿Qué quieres hacer?</h2><div class="mgrid">
-      ${opt('w','🧭','Arma tu PC paso a paso','Responde 4 preguntas y te recomendamos un PC completo, compatible y con precios de tiendas chilenas.')}
-      ${opt('u','⬆️','Mejorar el PC que ya tengo','Te decimos qué piezas puedes cambiar y cuál mejora te conviene más.')}
-      ${opt('a','📘','Aprende qué hace cada pieza','Explicaciones simples de cada componente y de las palabras técnicas.')}
-      ${opt('c','🔎','Explorar componentes','Mira piezas, precios y con qué son compatibles.')}
+      ${opt('a','ga','Aprende qué hace cada pieza','Mira un PC por dentro en 3D y entiende cada componente y las palabras técnicas.','1')}
+      ${opt('w','gb','Arma tu PC paso a paso','Responde 4 preguntas y te recomendamos un PC completo, compatible y con precios de tiendas chilenas.','2')}
+      ${opt('u','gd','Mejorar el PC que ya tengo','Te decimos qué piezas puedes cambiar y cuál mejora te conviene más.','3')}
+      ${opt('c','gc','Explorar componentes','Mira piezas, precios y con qué son compatibles.','4')}
     </div>`;
   const exp=`<h2 class="mh">Herramientas</h2><div class="mgrid">
-      ${opt('b','🧰','Armador','Elige cada pieza con revisión de compatibilidad, consumo, FPS y sugerencias.')}
-      ${opt('c','🔎','Componentes','Catálogo con fichas, puntuación por resolución y compatibilidad entre piezas.')}
-      ${opt('g','⚙️','Generador por presupuesto','Prueba todas las combinaciones y arma el mejor PC para tu presupuesto.')}
-      ${opt('u','⬆️','Mejorar mi PC','Reconoce tu equipo y calcula las mejoras compatibles.')}
+      ${opt('b','ga','Armador','Elige cada pieza con revisión de compatibilidad, consumo, FPS y sugerencias.')}
+      ${opt('c','gc','Componentes','Catálogo con fichas, puntuación por resolución y compatibilidad entre piezas.')}
+      ${opt('g','gb','Generador por presupuesto','Prueba todas las combinaciones y arma el mejor PC para tu presupuesto.')}
+      ${opt('u','gd','Mejorar mi PC','Reconoce tu equipo y calcula las mejoras compatibles.')}
     </div>`;
   $('v-m').innerHTML=`<div class="card mwrap">${q}${MODE?(MODE==='nuevo'?nuevo:exp):''}${MODE?`<p class="muted" style="text-align:center;margin:18px 0 0;font-size:13px">${MODE==='nuevo'?'¿Ya conoces los componentes? <button class="lnk" data-mode="experto">Cambia al modo experto</button>':'¿Prefieres que te guiemos? <button class="lnk" data-mode="nuevo">Cambia al modo principiante</button>'}</p>`:''}</div>`;
   $('v-m').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ setMode(b.dataset.mode); setTimeout(()=>{ const h=$('v-m').querySelector('.mh'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
@@ -6092,7 +6146,7 @@ function p3build(){
   // tarjeta de video
   box('gpu',CW/2-72,-60,-50,116,42,290,mat({color:0x3a4250,metalness:.5,roughness:.35}),6);
   box('gpu',CW/2-72,-38,-50,112,2,280,mat({color:0x3a414c,metalness:.8,roughness:.3}),0); // placa trasera
-  box('gpu',CW/2-128,-60,-50,2,10,240,new T.MeshStandardMaterial({color:0x4ade80,emissive:0x4ade80,emissiveIntensity:1.2}),0);
+  box('gpu',CW/2-128,-60,-50,2,10,240,new T.MeshStandardMaterial({color:0xff4fa3,emissive:0xff4fa3,emissiveIntensity:1.2}),0);
   [-150,-50,50].forEach(zz=>{ const d=new T.Mesh(new T.CircleGeometry(40,40),new T.MeshStandardMaterial({map:p3fanTex('#3a4554','#20262e'),roughness:.4,side:T.DoubleSide}));
     d.position.set(CW/2-72,-82,zz+50); d.rotation.x=Math.PI/2; d.userData.part='gpu'; parts.push(d); root.add(d); fans.push({m:d,axis:'y'}); });
   // almacenamiento: SSD M.2 y disco
@@ -6115,7 +6169,7 @@ function p3select(k){
   if(P3.r) P3.r.parts.forEach(m=>{ const on=!k||m.userData.part===k; (Array.isArray(m.material)?m.material:[m.material]).forEach(mt=>{
     if(mt.userData.e0===undefined){ mt.userData.e0=mt.emissive?mt.emissive.getHex():0; mt.userData.ei0=mt.emissiveIntensity; }
     mt.transparent=!on; mt.opacity=on?1:(m.userData.part==='case'?.06:.15); mt.depthWrite=on;
-    if(mt.emissive){ const sel=k&&m.userData.part===k; mt.emissive.setHex(sel?0x4ade80:mt.userData.e0); mt.emissiveIntensity=sel?.35:mt.userData.ei0; }
+    if(mt.emissive){ const sel=k&&m.userData.part===k; mt.emissive.setHex(sel?0xff4fa3:mt.userData.e0); mt.emissiveIntensity=sel?.35:mt.userData.ei0; }
     mt.needsUpdate=true; }); });
   const e=k&&EXPL[k], box=$('p3-info');
   box.innerHTML=e?`<p class="hi" style="margin:0">${e.i}</p><h4 style="margin:4px 0 6px">${e.t}</h4><p style="margin:0 0 8px">${e.que}</p><p style="margin:0 0 8px"><b>En qué fijarte:</b> ${e.fija}</p><p class="muted" style="margin:0 0 10px">${e.ej}</p><button class="btn sec sm" data-cat="${k}">Ver ${CAT_PL[k].toLowerCase()}</button>`
@@ -6270,13 +6324,7 @@ async function boot(){
       Puntuación de procesadores y tarjetas de video: FPS promedio estimados en 11 juegos a 1080p, 1440p y 4K. Las tarjetas se miden con el procesador más rápido de la base, y los procesadores con la tarjeta más potente, para que cada pieza muestre su propio límite. Se calcula con un modelo basado en reviews públicas, el puntaje 3DMark Time Spy que informa SoloTodo (tarjetas) y la arquitectura, frecuencia y núcleos (procesadores). El rendimiento multihilo de los procesadores sale de PassMark (o se estima si falta). La capacidad de los disipadores es una estimación. FPS y cuello de botella vienen de un modelo simplificado: úsalos como guía.`;
     if(SAVED){ await Promise.all(Object.keys(SAVED).filter(k=>OLD_LAZY.includes(k)&&!DB[k].some(y=>y.sid===SAVED[k])).map(loadOld));
       B={}; for(const k in SAVED){ if(k==='ramq'||k==='fanq'){ B[k]=SAVED[k]; continue; } const x=(DB[k]||[]).find(y=>y.sid===SAVED[k])||(OLD[k]||[]).find(y=>y.sid===SAVED[k]); if(x) B[k]=x.id; } if(!B.ram) delete B.ramq; if(!B.fan) delete B.fanq; }
-    if(!Object.keys(B).length||!Object.keys(B).some(c=>get(B,c))){
-      const pairs={cpu:find('cpu',/Ryzen 5 7600$/)||find('cpu',/Ryzen 5 7600/),mb:find('mb',/B650/,m=>m.ff==='ATX'&&m.p>=110*K),ram:find('ram',/\(2x16GB DDR5-6000\)/),gpu:find('gpu',/./,g=>g.chip==='GeForce RTX 5060'),
-        sto:find('sto',/./,s=>s.kind==='NVMe'&&s.cap===1000&&s.pcie>=4),psu:find('psu',/./,p=>p.w===650&&p.eff==='Gold'),case:find('case',/./,c=>c.type==='ATX'&&c.p>=50*K)};
-      const kit=cheapest(DB.ram.filter(r=>r.type==='DDR5'&&r.cap===32&&r.st===2&&r.sp>=5600)), one=cheapest(DB.ram.filter(r=>r.type==='DDR5'&&r.cap===16&&r.st===1&&r.sp>=5600));
-      B={}; for(const c in pairs) if(pairs[c]&&c!=='ram') B[c]=pairs[c].id;
-      if(one&&(!kit||one.p*2<kit.p)){ B.ram=one.id; B.ramq=2; } else if(kit) B.ram=kit.id;
-    }
+    if(!Object.keys(B).some(c=>get(B,c))) B={}; // quien entra por primera vez parte con el armado vacío
     if(CUR==='USD') $('g-bud').value=1100;
     initUpgrade(); initCatalog(); initMenu(); initReport();
     $('loading').classList.add('hide'); syncCur(); render();
