@@ -45,6 +45,10 @@ cd work/legacy && python3 ../../scripts/solotodo_fetch_all.py && cd ../..
 python3 scripts/solotodo_legacy.py work/legacy public/data/old.json
 ```
 
+## Cambiar logos o íconos
+
+Las imágenes se guardan 7 días en el navegador de cada visitante. Si reemplazas un logo o ícono con el mismo nombre de archivo, sube el número `?v=` en todas sus referencias (por ejemplo `?v=4` → `?v=5`) en `index.html`, `privacidad.html`, `terminos.html`, `404.html` y `manifest.webmanifest`; así todos ven el nuevo de inmediato.
+
 ## Avisos de piezas faltantes
 
 Llegan a Firestore, colección `reportes` (consola de Firebase → Firestore Database → Datos).
