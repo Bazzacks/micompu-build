@@ -323,7 +323,7 @@ body.mobile{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom
 body.mobile header{position:static;padding:12px 14px calc(10px) ;padding-top:calc(12px + env(safe-area-inset-top));gap:6px 10px}
 body.mobile .logo{font-size:20px;flex:1 1 100%}
 body.mobile .logo small{display:block;margin:2px 0 0;font-size:11px}
-body.mobile .cur{font-size:12px;flex:1 1 100%}
+body.mobile header{position:relative}body.mobile .cur{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px}
 body.mobile .cur select,body.mobile .cur input{padding:5px 8px;font-size:14px}
 body.mobile header{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.mobile .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(12,7,23,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
@@ -538,9 +538,7 @@ body.mobile .theme{margin-left:auto}
 <header>
   <div class="logo"><a href="/" id="home-link" class="homel" aria-label="MiCompu Build: ir al inicio"><img src="img/isotipo-96.webp" alt="" width="43" height="40" class="isot">MiCompu<span> Build</span></a><small id="dbinfo"></small></div>
   <nav class="tabs"><button id="t-m"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lg">Inicio</span></button><button id="t-b" class="on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span class="lg">Armador</span></button><button id="t-c"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lg">Componentes</span></button><button id="t-g"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg><span class="lg">Generador</span></button><button id="t-u"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="lg">Mejorar mi PC</span></button></nav>
-  <div class="cur">Moneda
-    <select id="cur" aria-label="Moneda"><option value="CLP">CLP</option><option value="USD">USD</option></select>
-    <span id="rateBox">1 USD = <input type="number" id="rate" aria-label="Valor de 1 dólar en pesos chilenos" value="950" min="1" style="width:80px"> CLP</span>
+  <div class="cur">
     <div class="theme" role="group" aria-label="Tema de colores"><button type="button" data-t="light" title="Tema claro" aria-label="Tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-t="dark" title="Tema oscuro" aria-label="Tema oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button type="button" data-t="auto" title="Igual que tu navegador" aria-label="Tema del navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button></div>
   </div>
 </header>
@@ -776,11 +774,11 @@ function get(b,c){ if(!b[c]) return null; const x=IDX[c][b[c]]; if(!x) return nu
   return x; }
 
 /* ================= ESTADO ================= */
-let B={}; let RES=1440; let CUR='CLP';
+let B={}; let RES=1440; const CUR='CLP'; // la base solo tiene precios chilenos
 let SAVED=null; // armado guardado por ID estable de SoloTodo (los IDs internos cambian con cada actualización de precios)
-try{const s=JSON.parse(localStorage.getItem('armapc4')||'{}');SAVED=s.bs||null;RES=s.r||1440;CUR=s.c||'CLP';if(s.rate)$('rate').value=s.rate}catch(e){}
-const save=()=>{try{ const bs={}; for(const k in B){ if(k==='ramq'||k==='fanq') bs[k]=B[k]; else { const x=IDX[k]&&IDX[k][B[k]]; if(x&&x.sid) bs[k]=x.sid; } } localStorage.setItem('armapc4',JSON.stringify({bs,r:RES,c:CUR,rate:rate()})) }catch(e){}};
-const rate=()=>Math.max(1,+$('rate').value||950);
+try{const s=JSON.parse(localStorage.getItem('armapc4')||'{}');SAVED=s.bs||null;RES=s.r||1440;}catch(e){}
+const save=()=>{try{ const bs={}; for(const k in B){ if(k==='ramq'||k==='fanq') bs[k]=B[k]; else { const x=IDX[k]&&IDX[k][B[k]]; if(x&&x.sid) bs[k]=x.sid; } } localStorage.setItem('armapc4',JSON.stringify({bs,r:RES})) }catch(e){}};
+const rate=()=>1;
 const K=1000; // umbrales: ~1 USD expresado en CLP
 const money=c=>CUR==='USD'?'US$'+Math.round(c/rate()).toLocaleString('en-US'):'$'+Math.round(c).toLocaleString('es-CL');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2279,11 +2277,7 @@ $('t-b').onclick=()=>tab('b'); $('t-g').onclick=()=>tab('g'); $('t-u').onclick=(
 document.querySelectorAll('#res button').forEach(x=>x.onclick=()=>{RES=+x.dataset.r; render();});
 $('g-go').onclick=()=>{ $('g-out').innerHTML='<div class="loading">Probando combinaciones…</div>'; setTimeout(generate,30); };
 $('clear').onclick=()=>{B={}; render();};
-function syncCur(){ $('cur').value=CUR; $('rateBox').style.opacity=CUR==='CLP'?1:.4; $('g-cur').textContent=CUR; }
-$('cur').onchange=()=>{ const old=CUR; CUR=$('cur').value; const v=+$('g-bud').value||0;
-  $('g-bud').value=old==='CLP'&&CUR==='USD'?Math.round(v/rate()):old==='USD'&&CUR==='CLP'?Math.round(v*rate()/10000)*10000:v;
-  $('g-bud').step=CUR==='USD'?50:10000; syncCur(); render(); if(PK) renderPicker(); if(!$('v-c').classList.contains('hide')){ renderCatalog(); if(CV.sel) openDetail(CV.sel.cat,CV.sel.id,true); } if($('g-out').children.length) generate(); const ub=+$('u-bud').value||0; $('u-bud').value=old==='CLP'&&CUR==='USD'?Math.round(ub/rate()):old==='USD'&&CUR==='CLP'?Math.round(ub*rate()/10000)*10000:ub; $('u-bud').step=CUR==='USD'?50:10000; $('u-bud-cur').textContent=CUR; if($('u-out').children.length) analyze(); };
-$('rate').oninput=()=>{ render(); if(PK) renderPicker(); };
+function syncCur(){}
 $('copy').onclick=async()=>{ const lines=CATS.map(([c,l])=>{const x=get(B,c); return x?`${l}: ${x.n} — ${money(x.p)}`:null}).filter(Boolean);
   const t=`Mi PC (MiCompu Build)\n${lines.join('\n')}\nTotal: ${money(total(B))}\nConsumo estimado: ${power(B).load} W`;
   try{ await navigator.clipboard.writeText(t); toast('Resumen copiado'); }catch(e){ toast('No se pudo copiar'); } };
@@ -2320,7 +2314,7 @@ async function boot(){
     if(SAVED){ await Promise.all(Object.keys(SAVED).filter(k=>DB[k]&&!DB[k].some(y=>y.sid===SAVED[k])).map(loadOld));
       B={}; for(const k in SAVED){ if(k==='ramq'||k==='fanq'){ B[k]=SAVED[k]; continue; } const x=(DB[k]||[]).find(y=>y.sid===SAVED[k])||(OLD[k]||[]).find(y=>y.sid===SAVED[k]); if(x) B[k]=x.id; } if(!B.ram) delete B.ramq; if(!B.fan) delete B.fanq; }
     if(!Object.keys(B).some(c=>get(B,c))) B={}; // quien entra por primera vez parte con el armado vacío
-    if(CUR==='USD') $('g-bud').value=1100;
+
     initUpgrade(); initCatalog(); initMenu(); initReport();
     $('loading').classList.add('hide'); syncCur(); render(); DATA_READY=true;
     if(PENDING){ const k=PENDING; PENDING=null; goSection(k); } else tab(location.hash==='#mejorar'?'u':location.hash==='#inicio'||!MODE||MODE==='nuevo'?'m':'b');
