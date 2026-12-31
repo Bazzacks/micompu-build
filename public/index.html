@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://micompu-build.web.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -326,7 +326,7 @@ body.mobile .cur select,body.mobile .cur input{padding:5px 8px;font-size:14px}
 body.mobile .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(12,7,23,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 body.mobile .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px}
 body.mobile .tabs svg,body.mobile .tabs .sm{display:block}
-body.mobile .tabs .lg{display:none}
+body.mobile .tabs .lg{display:block;font-size:10.5px;line-height:1.15;text-align:center;white-space:normal}
 body.mobile .tabs button.on{color:var(--acc);background:var(--panel)}
 body.mobile main{padding:12px 10px 20px}
 body.mobile .grid{grid-template-columns:1fr;gap:12px}
@@ -450,12 +450,56 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
 .brand{align-self:flex-start;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--bc,var(--line));color:var(--bc,var(--mut));background:color-mix(in srgb,var(--bc,#888) 14%,transparent)}
 .bempty{background:linear-gradient(135deg,rgba(255,79,163,.14),rgba(45,226,230,.10));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .bempty p{margin:0;flex:1;min-width:220px}
+
+svg.ui{width:1.05em;height:1.05em;vertical-align:-.17em;flex:none}
+svg.ui.cat{width:1.25em;height:1.25em;vertical-align:-.28em;color:var(--acc)}
+.hi svg.ui.cat,.mi svg.ui.cat,.lcard .hi svg{width:34px;height:34px;color:var(--acc)}
+.wico svg.ui{width:30px;height:30px;color:var(--acc)}
+.p3l svg.ui.cat{width:15px;height:15px;vertical-align:-3px}
+.p3chips svg.ui.cat{width:16px;height:16px}
+.ic svg.ui{width:16px;height:16px;vertical-align:-3px}
+.tico svg.ui{width:18px;height:18px;color:var(--ok)}
+.warnic{color:var(--warn)}
+.btn svg.ui{vertical-align:-.2em}
+
+.logo .homel{display:inline-flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none}
+.logo .isot{width:40px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 4px 10px rgba(255,79,163,.35))}
+body.mobile .logo .isot{width:34px}
+.loading{display:flex;flex-direction:column;align-items:center;gap:10px}
+.loadlogo{width:150px;height:auto;animation:lb 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(255,79,163,.35))}
+@keyframes lb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.loadlogo{animation:none}}
+.mhero{display:flex;align-items:center;justify-content:center;gap:28px;text-align:left}
+.mhero .mhtxt{max-width:560px}.mhero .mhtxt p{margin-left:0}.mhero .mcta{justify-content:flex-start}
+.mlogo{width:210px;height:auto;flex:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 14px 34px rgba(255,79,163,.35))}
+body.mobile .mhero{flex-direction:column;text-align:center;gap:12px}
+body.mobile .mhero .mcta{justify-content:center}
+body.mobile .mlogo{width:150px}
+.flogo{text-align:center;margin:26px 0 6px}.flogo img{height:56px;width:auto;opacity:.95}
+
+.planw{background:radial-gradient(400px 300px at 50% 40%,rgba(123,92,255,.12),transparent 70%),var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;justify-content:center}
+#plan{width:100%;max-width:330px;height:auto;display:block}
+#plan .pp{cursor:pointer;fill:#2a2340;stroke:#5a5174;stroke-width:1.6;transition:fill .25s,stroke .25s,filter .25s;outline:none}
+#plan .pp.off{stroke-dasharray:4 3}
+#plan .pp.on{stroke-width:2.2;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 0%,transparent))}
+#plan .pp:hover,#plan .pp:focus-visible{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,79,163,.55))}
+#plan .pp .thin{fill:none;stroke-width:1.2;stroke-dasharray:none;opacity:.8}
+#plan .pp .ring{fill:none;stroke-width:3}
+#plan .pp .frame{fill:rgba(12,7,23,.55);pointer-events:stroke;stroke-width:5}
+#plan .pp[data-c="case"].on .frame{fill:rgba(233,213,255,.06)}
+.plancap{min-height:22px;font-size:13px;margin:10px 2px 8px;line-height:1.5}.plancap .dot{margin-right:6px;vertical-align:-1px}
+.plancap .dot,.planleg .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.planleg{display:flex;flex-wrap:wrap;gap:6px}
+.planleg .pl{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+.planleg .pl .dot{background:var(--line)}
+.planleg .pl.on{color:var(--txt);border-color:var(--pc)}.planleg .pl.on .dot{background:var(--pc)}
+body.mobile .planleg .pl{min-height:36px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">MiCompu<span> Build</span><small id="dbinfo"></small></div>
-  <nav class="tabs"><button id="t-m"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lg">Inicio</span><span class="sm">Inicio</span></button><button id="t-b" class="on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span class="lg">Armador</span><span class="sm">Armar</span></button><button id="t-c"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lg">Componentes</span><span class="sm">Piezas</span></button><button id="t-g"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg><span class="lg">Generador</span><span class="sm">Generar</span></button><button id="t-u"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="lg">Mejorar mi PC</span><span class="sm">Mejorar</span></button></nav>
+  <div class="logo"><a href="/" id="home-link" class="homel" aria-label="MiCompu Build: ir al inicio"><img src="img/isotipo-96.webp" alt="" width="40" height="37" class="isot">MiCompu<span> Build</span></a><small id="dbinfo"></small></div>
+  <nav class="tabs"><button id="t-m"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lg">Inicio</span></button><button id="t-b" class="on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span class="lg">Armador</span></button><button id="t-c"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lg">Componentes</span></button><button id="t-g"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg><span class="lg">Generador</span></button><button id="t-u"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="lg">Mejorar mi PC</span></button></nav>
   <div class="cur">Moneda
     <select id="cur" aria-label="Moneda"><option value="CLP">CLP</option><option value="USD">USD</option></select>
     <span id="rateBox">1 USD = <input type="number" id="rate" aria-label="Valor de 1 dólar en pesos chilenos" value="950" min="1" style="width:80px"> CLP</span>
@@ -463,7 +507,7 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
 </header>
 
 <main>
-<div id="loading" class="loading">Cargando base de componentes…</div>
+<div id="loading" class="loading"><img src="img/isologo-320.webp" alt="" width="150" height="146" class="loadlogo"><p>Cargando base de componentes…</p></div>
 <section id="v-m" class="hide"></section>
 <section id="v-w" class="hide"></section>
 <section id="v-a" class="hide"></section>
@@ -472,7 +516,7 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
   <div class="grid">
     <div>
       <div class="card">
-        <div class="tipnew onlynew">🌱 <span>¿Primera vez? Toca <b class="hlp-demo">?</b> junto a cada pieza para saber qué es, o deja que te guiemos con el <button class="lnk" id="tip-wiz">asistente paso a paso</button>.</span></div>
+        <div class="tipnew onlynew"><span class="tico"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4.2 2.8-7 7.5-7 0 4.8-2.8 7-7.5 7z"/><path d="M12 14.5c0-3.2-2.3-5.3-6.5-5.3 0 3.8 2.3 5.3 6.5 5.3z"/></svg></span> <span>¿Primera vez? Toca <b class="hlp-demo">?</b> junto a cada pieza para saber qué es, o deja que te guiemos con el <button class="lnk" id="tip-wiz">asistente paso a paso</button>.</span></div>
         <h3>Componentes <span><button class="btn sec sm" id="clear">Vaciar</button> <button class="btn sec sm" id="copy">Copiar resumen</button></span></h3>
         <div id="parts"></div>
       </div>
@@ -485,8 +529,14 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
         <div id="buy"></div>
       </div>
     </div>
-    <div>
-      <div class="card">
+    <div id="b-right">
+      <div class="card plancard" id="plancard">
+        <h3>Tu gabinete por dentro <span class="muted" style="font-weight:400;font-size:12.5px">toca una pieza para elegirla</span></h3>
+        <div class="planw"><svg id="plan" viewBox="0 0 320 400" role="img" aria-labelledby="plan-t"><title id="plan-t">Plano del gabinete: las piezas elegidas aparecen en color y las que faltan en gris</title></svg></div>
+        <div class="plancap" id="plancap" aria-live="polite"></div>
+        <div class="planleg" id="planleg"></div>
+      </div>
+      <div class="card" style="margin-top:20px">
         <div class="stats">
           <div class="stat"><small>Total (transferencia)</small><b id="s-total">—</b><small id="s-card"></small></div>
           <div class="stat"><small>Consumo estimado</small><b id="s-watt">—</b></div>
@@ -550,7 +600,7 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
       <h3>1. Reconoce tu equipo</h3>
       <p class="muted" style="margin:0 0 12px">Detecta tus piezas en 3 pasos (Windows). Solo lee información; no cambia nada.</p>
       <div class="usteps">
-        <div class="ust"><span class="un">1</span><div><b>Copia el comando</b><button class="btn" id="u-copycmd">📋 Copiar comando</button></div></div>
+        <div class="ust"><span class="un">1</span><div><b>Copia el comando</b><button class="btn" id="u-copycmd"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg> Copiar comando</button></div></div>
         <div class="ust"><span class="un">2</span><div><b>Pégalo en la Terminal</b><small>Clic derecho en Inicio → <b>Terminal</b>, pega y presiona Enter.</small></div></div>
         <div class="ust"><span class="un">3</span><div><b>Pega aquí el resultado</b>
           <textarea id="u-paste" aria-label="Resultado del comando de la Terminal" rows="4" placeholder="Pega aquí lo que apareció en la Terminal"></textarea>
@@ -583,14 +633,14 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
         <label for="u-case">Gabinete</label><div class="duo"><select id="u-case"><option value="">Formato: no sé</option><option value="ATX">ATX (torre mediana/grande)</option><option value="mATX">Micro-ATX</option><option value="ITX">Mini-ITX</option></select><input id="u-caselen" aria-label="Largo máximo de tarjeta de video que admite tu gabinete, en mm" type="number" min="150" max="500" placeholder="GPU máx. mm"></div>
         <label for="u-use">Uso</label><div class="duo"><select id="u-use"><option value="gaming">Juegos</option><option value="work">Trabajo / edición / render</option></select><select id="u-res" aria-label="Resolución en la que juegas"><option value="1080">1080p</option><option value="1440" selected>1440p</option><option value="2160">4K</option></select></div>
         <label>¿Qué quieres mejorar primero?</label><div><div class="uprio" id="u-prio">
-          <label><input type="checkbox" value="gpu"><span>🎮 Tarjeta de video</span></label>
-          <label><input type="checkbox" value="cpu"><span>🧠 Procesador</span></label>
-          <label><input type="checkbox" value="ram"><span>⚡ Memoria RAM</span></label>
-          <label><input type="checkbox" value="sto"><span>💾 Almacenamiento</span></label>
-          <label><input type="checkbox" value="mb"><span>🧩 Placa madre</span></label>
-          <label><input type="checkbox" value="cool"><span>❄️ Disipador</span></label>
-          <label><input type="checkbox" value="psu"><span>🔌 Fuente de poder</span></label>
-          <label><input type="checkbox" value="case"><span>🗄️ Gabinete</span></label>
+          <label><input type="checkbox" value="gpu"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="38" height="18" rx="3"/><circle cx="17" cy="23" r="5"/><circle cx="31" cy="23" r="5"/><path d="M9 32v5M14 32v3M19 32v3M24 32v3M5 14V10"/></svg> Tarjeta de video</span></label>
+          <label><input type="checkbox" value="cpu"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 8v5M24 8v5M30 8v5M18 35v5M24 35v5M30 35v5M8 18h5M8 24h5M8 30h5M35 18h5M35 24h5M35 30h5"/></svg> Procesador</span></label>
+          <label><input type="checkbox" value="ram"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h40v14H26l-2 3-2-3H4z"/><rect x="8" y="19" width="6" height="7" rx="1"/><rect x="17" y="19" width="6" height="7" rx="1"/><rect x="26" y="19" width="6" height="7" rx="1"/><rect x="35" y="19" width="5" height="7" rx="1"/></svg> Memoria RAM</span></label>
+          <label><input type="checkbox" value="sto"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="17" width="38" height="14" rx="2.5"/><rect x="11" y="20.5" width="9" height="7" rx="1"/><rect x="23" y="20.5" width="9" height="7" rx="1"/><path d="M38 20.5v7"/></svg> Almacenamiento</span></label>
+          <label><input type="checkbox" value="mb"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="11" height="11" rx="1.5"/><path d="M30 12v14M34 12v14M13 31h22M13 36h16"/></svg> Placa madre</span></label>
+          <label><input type="checkbox" value="cool"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h32M8 17h32M8 22h32M8 27h32M8 32h32"/><path d="M14 36v6M34 36v6M14 8v4M34 8v4"/><circle cx="24" cy="22" r="6"/></svg> Disipador</span></label>
+          <label><input type="checkbox" value="psu"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="3"/><circle cx="20" cy="24" r="7.5"/><path d="M20 16.5v15M12.5 24h15"/><path d="M33 18l-3 6h5l-3 6"/></svg> Fuente de poder</span></label>
+          <label><input type="checkbox" value="case"><span><svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="3"/><rect x="17" y="9" width="14" height="20" rx="1.5"/><circle cx="24" cy="36" r="2.5"/><path d="M17 41h3M28 41h3"/></svg> Gabinete</span></label>
         </div><div id="u-brands"></div></div><div class="h" style="color:var(--mut)">Puedes marcar varias. Si no marcas ninguna, te recomendamos lo que más conviene.</div>
         <label for="u-bud">Presupuesto (<span id="u-bud-cur">CLP</span>)</label><input id="u-bud" type="number" min="0" step="10000" value="500000">
       </div>
@@ -601,6 +651,7 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
   <div id="u-out"></div>
 </section>
 
+<p class="flogo"><a href="/" class="homel2" aria-label="MiCompu Build: ir al inicio"><img src="img/horizontal-120.webp" alt="MiCompu Build" width="321" height="120" loading="lazy"></a></p>
 <p class="disc" style="text-align:center;margin-bottom:4px"><button class="lnk" data-rep="">¿Falta alguna pieza en la base? Avísanos aquí</button></p>
 <p class="disc" style="text-align:center;margin:4px 0"><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos y condiciones</a></p>
 <p class="disc" id="credits">Precios y especificaciones: <a href="https://www.solotodo.cl" target="_blank" rel="noopener">SoloTodo</a>, que reúne los precios publicados por tiendas chilenas con stock y se actualiza automáticamente varias veces al día. Se muestran solo productos nuevos y disponibles; «transferencia» es el precio con pago en efectivo o transferencia y «tarjeta» el precio normal. Los precios cambian a diario: confírmalos en la tienda. FPS, compatibilidad y cuello de botella vienen de un modelo simplificado: úsalos como guía.</p>
@@ -611,7 +662,7 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
   <div class="mhead">
     <h3><span id="m-title">Elegir</span><button class="btn sec sm" id="m-close">Cerrar</button></h3>
     <input type="search" id="m-q" aria-label="Buscar pieza" placeholder="Buscar por nombre, chipset, socket…">
-    <select id="m-sort" aria-label="Ordenar piezas"><option value="p">Precio ↑</option><option value="pd">Precio ↓</option><option value="perf">Rendimiento ↓</option><option value="val">Rendimiento por dólar ↓</option></select>
+    <select id="m-sort" aria-label="Ordenar piezas"><option value="p">Menor precio</option><option value="pd">Mayor precio</option><option value="perf">Mayor rendimiento</option><option value="val">Mejor rendimiento por precio</option></select>
     <label><input type="checkbox" id="m-comp" checked> Solo compatibles</label>
     <label id="m-oldw"><input type="checkbox" id="m-old"> Incluir descontinuados</label>
   </div>
@@ -639,6 +690,11 @@ body.mobile .tabs button.on{background:none;color:var(--acc)}
 <div class="toast" id="toast"></div>
 
 <script>
+const ICO={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',alert:'<path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',ring:'<circle cx="12" cy="12" r="7"/>',back:'<path d="M15 5l-7 7 7 7"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/>',pause:'<path d="M9 6v12M15 6v12"/>',play:'<path d="M8 5.5l10.5 6.5L8 18.5z"/>',reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4.2 2.8-7 7.5-7 0 4.8-2.8 7-7.5 7z"/><path d="M12 14.5c0-3.2-2.3-5.3-6.5-5.3 0 3.8 2.3 5.3 6.5 5.3z"/>',gamepad:'<path d="M7 8.5h10a4 4 0 0 1 3.9 4.8l-.8 3.7a2.2 2.2 0 0 1-3.8 1L14.8 16H9.2l-1.5 2a2.2 2.2 0 0 1-3.8-1l-.8-3.7A4 4 0 0 1 7 8.5z"/><path d="M7.5 12.3h3M9 10.8v3M15.2 11.6v.1M17.3 13.4v.1"/>',broadcast:'<circle cx="12" cy="12" r="1.8"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',film:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2.2-4h15.6L19 8M8.5 4l-1.8 4M14 4l-1.8 4M3 12h18"/>',book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7h6"/>',target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',city:'<path d="M3 21h18M5 21V10l5-2.5V21M10 21V4l6 3v14M16 21v-8.5l3.5 1.5v7M12.5 9h1M12.5 12h1M12.5 15h1M7 13h1M7 16h1"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.6" cy="8.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="8.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="15.4" r="1.2" fill="currentColor" stroke="none"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',monitor2:'<rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M9 20h6M12 16v4M6 7.5h4"/>',tv:'<rect x="2.5" y="6.5" width="19" height="13" rx="2"/><path d="M8 2.5l4 4 4-4"/>',question:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/>'};
+const CATSVG={cpu:'<rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 8v5M24 8v5M30 8v5M18 35v5M24 35v5M30 35v5M8 18h5M8 24h5M8 30h5M35 18h5M35 24h5M35 30h5"/>',gpu:'<rect x="5" y="14" width="38" height="18" rx="3"/><circle cx="17" cy="23" r="5"/><circle cx="31" cy="23" r="5"/><path d="M9 32v5M14 32v3M19 32v3M24 32v3M5 14V10"/>',mb:'<rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="11" height="11" rx="1.5"/><path d="M30 12v14M34 12v14M13 31h22M13 36h16"/>',ram:'<path d="M4 16h40v14H26l-2 3-2-3H4z"/><rect x="8" y="19" width="6" height="7" rx="1"/><rect x="17" y="19" width="6" height="7" rx="1"/><rect x="26" y="19" width="6" height="7" rx="1"/><rect x="35" y="19" width="5" height="7" rx="1"/>',sto:'<rect x="5" y="17" width="38" height="14" rx="2.5"/><rect x="11" y="20.5" width="9" height="7" rx="1"/><rect x="23" y="20.5" width="9" height="7" rx="1"/><path d="M38 20.5v7"/>',psu:'<rect x="6" y="11" width="36" height="26" rx="3"/><circle cx="20" cy="24" r="7.5"/><path d="M20 16.5v15M12.5 24h15"/><path d="M33 18l-3 6h5l-3 6"/>',case:'<rect x="13" y="4" width="22" height="40" rx="3"/><rect x="17" y="9" width="14" height="20" rx="1.5"/><circle cx="24" cy="36" r="2.5"/><path d="M17 41h3M28 41h3"/>',cool:'<path d="M8 12h32M8 17h32M8 22h32M8 27h32M8 32h32"/><path d="M14 36v6M34 36v6M14 8v4M34 8v4"/><circle cx="24" cy="22" r="6"/>',fan:'<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="3.5"/><path d="M24 20.5c0-6 3-11 9-11-1 6-4 9-9 11M27.4 25.6c5 3 8 8 4.6 13-4.4-4-5-8-4.6-13M20.6 25.6c-5 3-10.5 3.4-13-1.6 5.6-1.8 9.6-.8 13 1.6"/>'};
+const catIco=k=>`<svg class="ui cat" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${CATSVG[k]||''}</svg>`;
+const ico=(n,c='')=>`<svg class="ui ${c}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[n]||''}</svg>`;
+
 /* ================= ESTADÍSTICAS (sin cookies) =================
    Para activarlas crea una cuenta gratis en https://www.goatcounter.com y escribe aquí tu código
    (por ejemplo 'micompu' si tu panel es https://micompu.goatcounter.com). Vacío = desactivadas. */
@@ -873,10 +929,45 @@ function brandsOf(c,x){
   return out.slice(0,2);
 }
 const brandChip=b=>{ const f=PBRANDS.find(([x])=>x.toLowerCase()===b.toLowerCase()); return `<span class="brand"${f?` style="--bc:${f[1]}"`:''}>${esc(b)}</span>`; };
+/* ---- plano 2D del gabinete ---- */
+const PLAN_COL={cpu:'#ff4fa3',cool:'#2de2e6',mb:'#8b5cf6',ram:'#ffc24b',gpu:'#ff7a59',sto:'#60a5fa',psu:'#f87171',case:'#e9d5ff',fan:'#a3e635'};
+const PLAN_LBL={cpu:'Procesador',cool:'Disipador',mb:'Placa madre',ram:'Memoria RAM',gpu:'Tarjeta de video',sto:'Almacenamiento',psu:'Fuente de poder',case:'Gabinete',fan:'Ventiladores'};
+function planSVG(){
+  const on=c=>!!get(B,c), st=c=>on(c)?`fill:${PLAN_COL[c]}33;stroke:${PLAN_COL[c]};`:'', cls=c=>`pp ${on(c)?'on':'off'}`;
+  const g=(c,inner)=>`<g class="${cls(c)}" data-c="${c}" tabindex="0" role="button" aria-label="${PLAN_LBL[c]}: ${on(c)?esc(get(B,c).n):'sin elegir'}" style="${st(c)}">${inner}</g>`;
+  const fan=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r*.22}"/><path d="M${x} ${y-r*.22}c0-${r*.45} ${r*.25}-${r*.7} ${r*.62}-${r*.7}M${x+r*.2} ${y+r*.12}c${r*.4} ${r*.2} ${r*.6} ${r*.5} ${r*.3} ${r*.85}M${x-r*.2} ${y+r*.12}c-${r*.4} ${r*.25}-${r*.75} ${r*.2}-${r*.85}-${r*.12}"/>`;
+  const gpuOn=on('gpu');
+  return `<title id="plan-t">Plano del gabinete: las piezas elegidas aparecen en color y las que faltan en gris</title>
+  ${g('case',`<rect x="10" y="10" width="300" height="372" rx="16" class="frame"/><rect x="40" y="382" width="34" height="9" rx="3"/><rect x="246" y="382" width="34" height="9" rx="3"/><path d="M22 300h276" class="thin"/>`)}
+  ${g('mb',`<rect x="30" y="28" width="178" height="214" rx="5"/><path d="M42 40v52M52 40v52" class="thin"/><path d="M40 150h120M40 216h150" class="thin"/>`)}
+  ${g('cpu',`<rect x="80" y="70" width="34" height="34" rx="3"/><rect x="88" y="78" width="18" height="18" rx="2" class="thin"/>`)}
+  ${g('cool',`<circle cx="97" cy="87" r="33" class="ring"/><path d="M64 87h-6M136 87h-6M97 54v-6M97 126v-6" class="thin"/>`)}
+  ${g('ram',`<rect x="146" y="44" width="8" height="94" rx="2"/><rect x="158" y="44" width="8" height="94" rx="2"/><rect x="170" y="44" width="8" height="94" rx="2"/><rect x="182" y="44" width="8" height="94" rx="2"/>`)}
+  ${g('sto',`<rect x="58" y="226" width="78" height="10" rx="2"/><rect x="214" y="316" width="76" height="22" rx="3"/><path d="M220 327h22" class="thin"/>`)}
+  ${g('gpu',`<rect x="30" y="${gpuOn?160:162}" width="196" height="40" rx="5"/>${fan(80,180,15)}${fan(128,180,15)}${fan(176,180,15)}<path d="M30 160v40" class="thin"/>`)}
+  ${g('fan',`${fan(272,72,26)}${fan(272,140,26)}${fan(272,208,26)}`)}
+  ${g('psu',`<rect x="28" y="312" width="150" height="58" rx="5"/>${fan(103,341,19)}`)}`;
+}
+function renderPlan(){
+  const svg=$('plan'); if(!svg) return;
+  svg.innerHTML=planSVG();
+  const cap=$('plancap'), show=c=>{ const x=get(B,c); cap.innerHTML=`<span class="dot" style="background:${x?PLAN_COL[c]:'var(--line)'}"></span><b>${PLAN_LBL[c]}</b>: ${x?esc(x.n):'<span class="muted">sin elegir — toca para elegir</span>'}`; };
+  const def=()=>{ const n=Object.keys(PLAN_LBL).filter(c=>get(B,c)).length; cap.innerHTML=n?`<b>${n} de 9</b> piezas elegidas. Pasa el cursor o toca una pieza del plano.`:'<span class="muted">Todavía no eliges piezas: toca una del plano para empezar.</span>'; };
+  def();
+  svg.querySelectorAll('.pp').forEach(el=>{ const c=el.dataset.c;
+    el.onmouseenter=()=>show(c); el.onfocus=()=>show(c); el.onmouseleave=def; el.onblur=def;
+    el.onclick=()=>openPicker(c); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPicker(c); } }; });
+  $('planleg').innerHTML=Object.keys(PLAN_LBL).map(c=>{ const x=get(B,c); return `<button class="pl ${x?'on':''}" data-c="${c}" style="--pc:${PLAN_COL[c]}"><span class="dot"></span>${PLAN_LBL[c]}</button>`; }).join('');
+  $('planleg').querySelectorAll('.pl').forEach(b=>{ b.onclick=()=>openPicker(b.dataset.c); b.onmouseenter=()=>show(b.dataset.c); b.onmouseleave=def; });
+  // en celular el plano va justo después de la lista de piezas
+  const pc=$('plancard'), left=$('parts').closest('.card');
+  if(document.body.classList.contains('mobile')){ if(pc.previousElementSibling!==left){ left.after(pc); pc.style.marginTop='12px'; } }
+  else if(pc.parentElement.id!=='b-right'){ $('b-right').prepend(pc); pc.style.marginTop=''; }
+}
 function renderParts(){
   const none=!CATS.some(([c])=>get(B,c));
   $('parts').innerHTML=(none?`<div class="bempty"><p><b>Tu armado está vacío.</b> Elige cada pieza tocando su casilla, o deja que te armemos uno.</p><button class="btn sm" data-goto="g">Generar por presupuesto</button><button class="btn sec sm" data-goto="w">Paso a paso</button></div>`:'')+CATS.map(([c,l])=>{ const sel=get(B,c);
-    return `<div class="row"><label>${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button>${QK[c]&&sel?`<br><select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar">✕</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
+    return `<div class="row"><label>${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button>${QK[c]&&sel?`<br><select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar" aria-label="Quitar">${ico('x')}</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
   $('parts').querySelectorAll('[data-goto]').forEach(bt=>bt.onclick=()=>goSection(bt.dataset.goto));
   $('parts').querySelectorAll('[data-tog]').forEach(bt=>bt.onclick=()=>{OPEN[bt.dataset.tog]=!OPEN[bt.dataset.tog]; renderParts();});
   $('parts').querySelectorAll('.pick').forEach(bt=>bt.onclick=()=>openPicker(bt.dataset.c));
@@ -886,7 +977,7 @@ function renderParts(){
 }
 
 let PK=null; const OPEN={};
-function openPicker(c){ PK=c; $('m-title').textContent='Elegir '+CATS.find(x=>x[0]===c)[1].toLowerCase()+(document.body.classList.contains('mobile')?'':` (${DB[c].length} en la base)`); $('m-q').value='';
+function openPicker(c){ PK=c; $('m-title').textContent='Elegir '+CATS.find(x=>x[0]===c)[1].toLowerCase()+` (${(DB[c].length+(OLD[c]||[]).length).toLocaleString('es-CL')} en la base)`; $('m-q').value='';
   $('m-sort').value=(c==='cpu'||c==='gpu')?'val':'p'; $('modal').classList.remove('hide'); renderPicker(); setTimeout(()=>$('m-q').focus(),50); }
 function renderPicker(){ const c=PK; const q=$('m-q').value.toLowerCase().split(/\s+/).filter(Boolean); const only=$('m-comp').checked; const so=$('m-sort').value;
   const withOld=$('m-old').checked; if(withOld&&!OLD_READY.has(c)){ $('m-list').innerHTML='<p class="muted" style="padding:20px">Cargando piezas descontinuadas…</p>'; loadOld(c).then(()=>{ if(PK===c) renderPicker(); }); return; }
@@ -897,7 +988,7 @@ function renderPicker(){ const c=PK; const q=$('m-q').value.toLowerCase().split(
   L.sort(so==='p'?(a,b)=>a.p-b.p:so==='pd'?(a,b)=>b.p-a.p:so==='perf'?(a,b)=>pf(b)-pf(a)||a.p-b.p:(a,b)=>pf(b)/b.p-pf(a)/a.p);
   const n=L.length; L=L.slice(0,200);
   $('m-list').innerHTML=(n?'':`<p class="muted" style="padding:20px">Sin resultados${only?'. Desmarca «Solo compatibles» para ver todo.':'.'}${withOld?'':' Prueba con «Incluir descontinuados».'}<br><br>${repLink(c,$('m-q').value)}</p>`)+
-    L.map(x=>{ const ok=only||comp(x); return `<div class="opt ${ok?'':'bad'}"><div class="nm"><b>${ok?'':'⚠ '}${esc(x.n)}</b><small>${esc(shortSpec(c,x))}</small></div><div class="perf">${perfOf(c,x)!=null?(c==='cpu'||c==='gpu'?`<small class="muted">${RESL[RES]}</small> ${perfOf(c,x)} <small class="muted">FPS</small>`:`<small class="muted">${perfLbl[c]}</small> ${perfOf(c,x)}`):''}</div><div class="p">${x.old?'<span class="oldtag">Descontinuada</span><small>la tengo</small>':`${money(x.p)}<small>${esc(x.of[0][0])}${x.ns>1?' · '+x.ns+' tiendas':''}</small>`}</div><button class="btn sm" data-id="${x.id}">Elegir</button></div>`; }).join('')+
+    L.map(x=>{ const ok=only||comp(x); return `<div class="opt ${ok?'':'bad'}"><div class="nm"><b>${ok?'':ico('alert','warnic')+' '}${esc(x.n)}</b><small>${esc(shortSpec(c,x))}</small></div><div class="perf">${perfOf(c,x)!=null?(c==='cpu'||c==='gpu'?`<small class="muted">${RESL[RES]}</small> ${perfOf(c,x)} <small class="muted">FPS</small>`:`<small class="muted">${perfLbl[c]}</small> ${perfOf(c,x)}`):''}</div><div class="p">${x.old?'<span class="oldtag">Descontinuada</span><small>la tengo</small>':`${money(x.p)}<small>${esc(x.of[0][0])}${x.ns>1?' · '+x.ns+' tiendas':''}</small>`}</div><button class="btn sm" data-id="${x.id}">Elegir</button></div>`; }).join('')+
     (n>200?`<p class="muted" style="padding:10px">Mostrando 200 de ${n}. Escribe para filtrar.</p>`:'')+(n?`<p class="muted" style="padding:10px;text-align:center">${repLink(c,$('m-q').value)}</p>`:'');
   $('m-list').querySelectorAll('[data-id]').forEach(bt=>bt.onclick=()=>{ B[c]=bt.dataset.id; if(QK[c]) delete B[QK[c]]; closePicker(); render(); });
 }
@@ -908,17 +999,17 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&PK) closePicker();
 
 function render(){
   for(const c of CATS.map(x=>x[0])) if(B[c]&&!get(B,c)) delete B[c]; if(!B.ram) delete B.ramq; if(!B.fan) delete B.fanq;
-  save(); renderParts();
+  save(); renderParts(); renderPlan();
   if(['cpu','mb','ram','sto','psu','case'].every(c=>get(B,c))) trackOnce('armado-completo');
   $('s-total').textContent=money(total(B)); const tc=CATS.reduce((s,[c])=>s+(get(B,c)?.of[0]?.[2]||0),0); $('s-card').textContent=tc?'con tarjeta: '+money(tc):'';
   renderBuy();
-  { const nE=checks(B).filter(i=>i.t==='err').length; $('mb-total').textContent=money(total(B)); const st=$('mb-st'); st.textContent=Object.keys(B).length?(nE?`✕ ${nE} problema${nE>1?'s':''}`:'✓ Compatible'):'Vacío'; st.classList.toggle('bad',nE>0); }
+  { const nE=checks(B).filter(i=>i.t==='err').length; $('mb-total').textContent=money(total(B)); const st=$('mb-st'); st.innerHTML=Object.keys(B).length?(nE?`${ico('x')} ${nE} problema${nE>1?'s':''}`:`${ico('check')} Compatible`):'Vacío'; st.classList.toggle('bad',nE>0); }
   const pw=power(B); const any=B.cpu||B.gpu;
   $('s-watt').textContent=any?pw.load+' W':'—'; $('s-psu').textContent=any?pw.rec+' W':'—';
   const I=checks(B); const nE=I.filter(i=>i.t==='err').length, nW=I.filter(i=>i.t==='warn').length;
-  const head=Object.keys(B).length?(nE?`<div class="issue err"><span class="ic">✕</span><div><b>${nE} problema(s) de compatibilidad</b></div></div>`:`<div class="issue ok"><span class="ic">✓</span><div><b>Sin problemas de compatibilidad${nW?` · ${nW} advertencia(s)`:''}</b></div></div>`):'<p class="muted">Elige componentes o usa el generador para empezar.</p>';
+  const head=Object.keys(B).length?(nE?`<div class="issue err"><span class="ic">${ico('x')}</span><div><b>${nE} problema(s) de compatibilidad</b></div></div>`:`<div class="issue ok"><span class="ic">${ico('check')}</span><div><b>Sin problemas de compatibilidad${nW?` · ${nW} advertencia(s)`:''}</b></div></div>`):'<p class="muted">Elige componentes o usa el generador para empezar.</p>';
   const order={err:0,warn:1,info:2,ok:3};
-  $('compat').innerHTML=head+I.sort((a,b)=>order[a.t]-order[b.t]).map(i=>`<div class="issue ${i.t}"><span class="ic">${{err:'✕',warn:'!',info:'i',ok:'✓'}[i.t]}</span><div>${i.m}</div>${i.fix&&(i.t==='err'||i.t==='warn')?`<button class="btn sm" data-fix="${i.fix}">Arreglar</button>`:''}</div>`).join('');
+  $('compat').innerHTML=head+I.sort((a,b)=>order[a.t]-order[b.t]).map(i=>`<div class="issue ${i.t}"><span class="ic">${ico({err:'x',warn:'alert',info:'info',ok:'check'}[i.t])}</span><div>${i.m}</div>${i.fix&&(i.t==='err'||i.t==='warn')?`<button class="btn sm" data-fix="${i.fix}">Arreglar</button>`:''}</div>`).join('');
   $('compat').querySelectorAll('[data-fix]').forEach(bt=>bt.onclick=()=>{ const p=autoPick(B,bt.dataset.fix); if(p){B[bt.dataset.fix]=p.id; toast('Cambiado a '+p.n); render();} else toast('No encontré un reemplazo compatible'); });
   document.querySelectorAll('#res button').forEach(x=>x.classList.toggle('on',+x.dataset.r===RES));
   const bn=bottleneck(B,RES), f=fpsFor(B,RES);
@@ -930,7 +1021,7 @@ function render(){
     const mx=Math.max(...f.map(x=>x.f));
     $('fps').innerHTML=`<table><tr><th>Juego</th><th class="n">FPS estimados</th></tr>${f.map(x=>`<tr><td>${x.n}</td><td class="n">${x.f} <span class="bar"><span style="width:${x.f/mx*100}%;background:${x.f<45?'var(--err)':x.f<60?'var(--warn)':'var(--acc)'}"></span></span></td></tr>`).join('')}</table>`; }
   const S=suggestions(B);
-  $('sugg').innerHTML=S.length?S.map((s,k)=>`<div class="issue info"><span class="ic">★</span><div>${s.m}${s.d!=null?` <span class="muted">(${s.d>=0?'+':'−'}${money(Math.abs(s.d))})</span>`:''}</div>${s.set?`<button class="btn sm" data-s="${k}">Aplicar</button>`:''}</div>`).join(''):`<p class="muted">${Object.keys(B).length?'Sin sugerencias: tu equipo está bien armado.':'Las sugerencias aparecerán al elegir componentes.'}</p>`;
+  $('sugg').innerHTML=S.length?S.map((s,k)=>`<div class="issue info"><span class="ic">${ico('star')}</span><div>${s.m}${s.d!=null?` <span class="muted">(${s.d>=0?'+':'−'}${money(Math.abs(s.d))})</span>`:''}</div>${s.set?`<button class="btn sm" data-s="${k}">Aplicar</button>`:''}</div>`).join(''):`<p class="muted">${Object.keys(B).length?'Sin sugerencias: tu equipo está bien armado.':'Las sugerencias aparecerán al elegir componentes.'}</p>`;
   $('sugg').querySelectorAll('[data-s]').forEach(bt=>bt.onclick=()=>{ Object.assign(B,S[+bt.dataset.s].set); fixAfter(); toast('Sugerencia aplicada'); render(); });
 }
 function renderBuy(){
@@ -1200,9 +1291,9 @@ function detectBrowserGPU(){
 }
 function uHints(){
   const c=recCPU($('u-cpu').value), g=recGPU($('u-gpu').value), m=recMB($('u-mb').value);
-  $('u-cpu-h').innerHTML=!c?'':c.unknown?`<span style="color:var(--warn)">No reconocido: escribe el modelo (ej. «Ryzen 5 3600», «i5-10400F»).</span> ${repLink('cpu',$('u-cpu').value,'Avísanos si falta')}`:`✓ ${esc(c.n)} · ${c.sock||'socket desconocido'} · juegos ${fps3('cpu',c)} (1080p/1440p/4K)${c.src==='est'?', estimado':c.src==='old'?' · descontinuado':''}`;
-  $('u-gpu-h').innerHTML=!g?'Si no tienes tarjeta de video dedicada, déjalo vacío.':g.unknown?`<span style="color:var(--warn)">No reconocida: escribe el modelo (ej. «RTX 3060», «RX 580»).</span> ${repLink('gpu',$('u-gpu').value,'Avísanos si falta')}`:g.integrated?'Gráficos integrados (sin tarjeta dedicada)':`✓ ${esc(g.chip)} · ${g.vram} GB · ${fps3('gpu',g)} (1080p/1440p/4K)`;
-  $('u-mb-h').innerHTML=!m?'Opcional, pero ayuda a saber el socket, la RAM y la generación PCIe.':m.unknown?'<span style="color:var(--warn)">No reconocí el chipset; se usará el socket del procesador.</span>':`✓ Chipset ${m.ch} · ${m.sock} · ${m.mem||'DDR4 o DDR5 (indícalo abajo)'} · PCIe ${m.pcie}.0 · formato ${m.ff}${m.exact?` · ${m.slots} ranuras de RAM (modelo ${esc(m.n)}${m.old?', descontinuado':''})`:' (estimado por el nombre)'}`;
+  $('u-cpu-h').innerHTML=!c?'':c.unknown?`<span style="color:var(--warn)">No reconocido: escribe el modelo (ej. «Ryzen 5 3600», «i5-10400F»).</span> ${repLink('cpu',$('u-cpu').value,'Avísanos si falta')}`:`${ico('check')} ${esc(c.n)} · ${c.sock||'socket desconocido'} · juegos ${fps3('cpu',c)} (1080p/1440p/4K)${c.src==='est'?', estimado':c.src==='old'?' · descontinuado':''}`;
+  $('u-gpu-h').innerHTML=!g?'Si no tienes tarjeta de video dedicada, déjalo vacío.':g.unknown?`<span style="color:var(--warn)">No reconocida: escribe el modelo (ej. «RTX 3060», «RX 580»).</span> ${repLink('gpu',$('u-gpu').value,'Avísanos si falta')}`:g.integrated?'Gráficos integrados (sin tarjeta dedicada)':`${ico('check')} ${esc(g.chip)} · ${g.vram} GB · ${fps3('gpu',g)} (1080p/1440p/4K)`;
+  $('u-mb-h').innerHTML=!m?'Opcional, pero ayuda a saber el socket, la RAM y la generación PCIe.':m.unknown?'<span style="color:var(--warn)">No reconocí el chipset; se usará el socket del procesador.</span>':`${ico('check')} Chipset ${m.ch} · ${m.sock} · ${m.mem||'DDR4 o DDR5 (indícalo abajo)'} · PCIe ${m.pcie}.0 · formato ${m.ff}${m.exact?` · ${m.slots} ranuras de RAM (modelo ${esc(m.n)}${m.old?', descontinuado':''})`:' (estimado por el nombre)'}`;
 }
 
 function frontier(opts,key=o=>o.score,base=-Infinity){ const o=opts.slice().sort((a,b)=>a.cost-b.cost); const out=[]; let best=base; for(const x of o){ const v=key(x); if(v>best*1.04){ out.push(x); best=v; } } return out; }
@@ -1382,7 +1473,7 @@ function analyze(){
   const optHTML=(o,showGain=true)=>`<div class="uopt"><div><b>${o.parts.map(p=>esc(p.n)).join(' <span class="muted">+</span> ')}</b><small>${o.parts.map(p=>`${partLine(p)} ${money(p.p)}`).join(' · ')}</small>${o.notes.map(n=>`<small class="est">• ${n}</small>`).join('')}</div><div class="r"><b>${money(o.cost)}</b><span>${showGain?gainTxt(o):''}</span></div></div>`;
   const list=(opts,n=5)=>opts.length?opts.slice(0,n).map(o=>optHTML(o)).join(''):'';
   const badge=(t,txt)=>`<span class="ubadge ${t}">${txt}</span>`;
-  const sec=(title,status,body,k)=>`<div class="usec ${PRIO.has(k)?'prio':''}"><h4>${title} ${status}${PRIO.has(k)?' <span class="ubadge prio">★ Tu prioridad</span>':''}</h4>${brTxt(k)?`<p class="est" style="margin:0 0 6px">Marcas preferidas: ${BRANDS[k].map(brandLbl).join(', ')}${BRFALL.has(k)?' · <span style="color:var(--warn)">no hay opciones compatibles de esas marcas, se muestran otras</span>':''}${BRNONE.has(k)?' · <span style="color:var(--warn)">no hay modelos de esas marcas para tu socket</span>':''}</p>`:''}${body}</div>`;
+  const sec=(title,status,body,k)=>`<div class="usec ${PRIO.has(k)?'prio':''}"><h4>${title} ${status}${PRIO.has(k)?' <span class="ubadge prio">'+ico('star')+' Tu prioridad</span>':''}</h4>${brTxt(k)?`<p class="est" style="margin:0 0 6px">Marcas preferidas: ${BRANDS[k].map(brandLbl).join(', ')}${BRFALL.has(k)?' · <span style="color:var(--warn)">no hay opciones compatibles de esas marcas, se muestran otras</span>':''}${BRNONE.has(k)?' · <span style="color:var(--warn)">no hay modelos de esas marcas para tu socket</span>':''}</p>`:''}${body}</div>`;
 
   const gpuBound=use!=='work'&&bn0&&bn0.who==='gpu'&&bn0.pct>=25;
   const cpuBody=(cpuOpts.length?`<p>Puedes cambiarlo <b>sin cambiar la placa</b>: hay ${cpuOpts.length} procesador(es) ${sock} a la venta en Chile que rinden más que el tuyo.${gpuBound?' <b>Ojo:</b> hoy tu límite es la tarjeta de video, así que un procesador nuevo casi no sube los FPS por sí solo; conviene si también cambias la tarjeta o para tareas pesadas.':''} Las mejores opciones por precio:</p>${list(fC)}`:
@@ -1461,7 +1552,7 @@ function brandList(cat){
 }
 function okBrand(cat){ const S=BRANDS[cat]; if(!S||!S.length) return ()=>true; const chips=S.filter(k=>k.startsWith('chip:')).map(k=>k.slice(5)), mk=S.filter(k=>!k.startsWith('chip:'));
   return x=>(!chips.length||chips.includes(x.b))&&(!mk.length||mk.includes(brandKey(x))); }
-const PRIO_ICON={gpu:'🎮 Tarjeta de video',cpu:'🧠 Procesador',ram:'⚡ Memoria RAM',sto:'💾 Almacenamiento',mb:'🧩 Placa madre',cool:'❄️ Disipador',psu:'🔌 Fuente de poder',case:'🗄️ Gabinete'};
+const PRIO_ICON={gpu:'Tarjeta de video',cpu:'Procesador',ram:'Memoria RAM',sto:'Almacenamiento',mb:'Placa madre',cool:'Disipador',psu:'Fuente de poder',case:'Gabinete'}; for(const k in PRIO_ICON) PRIO_ICON[k]=catIco(k)+' '+PRIO_ICON[k];
 function renderBrands(){
   const on=[...document.querySelectorAll('#u-prio input:checked')].map(i=>i.value);
   $('u-brands').innerHTML=on.length?`<p class="muted" style="margin:12px 0 6px;font-size:13px">¿Prefieres alguna marca? <span style="font-size:12px">(puedes marcar varias; si no marcas ninguna, se consideran todas)</span></p>`+on.map(c=>`<div class="ubr"><span>${PRIO_ICON[c]}</span>${brandList(c).map(([g,ks,rest])=>`<div class="ubchips">${brandList(c).length>1?`<small class="muted">${g}:</small>`:''}${ks.map(k=>`<label class="bchip ${(BRANDS[c]||[]).includes(k)?'on':''}"><input type="checkbox" data-c="${c}" value="${k}" ${(BRANDS[c]||[]).includes(k)?'checked':''}>${esc(brandLbl(k))}</label>`).join('')}${rest&&rest.length?`<select class="bmore" data-c="${c}"><option value="">+ Otra marca…</option>${rest.map(k=>`<option value="${esc(k)}">${esc(brandLbl(k))}</option>`).join('')}</select>`:''}</div>`).join('')}</div>`).join(''):'';
@@ -1475,7 +1566,7 @@ function ramHint(){ const gb=+$('u-rgb').value||0, m=+$('u-rmods').value||0, sp=
   const per=gb%m===0?gb/m:null;
   $('u-ram-h').innerHTML=`${gb} GB en ${m===1?'un módulo':m+' módulos'}${per?` de ${per} GB`:''}${sp?` a ${sp} MHz`:''} · ${m===1?'<span style="color:var(--warn)">canal simple (agregar un segundo módulo mejora el rendimiento)</span>':'doble canal'}${gb<16?' · <span style="color:var(--warn)">poca memoria para juegos actuales</span>':''}`; }
 function showRamHow(){
-  $('hdlg-body').innerHTML=`<p class="hi">⚡</p><h3>¿Cuánta memoria RAM tengo?</h3>
+  $('hdlg-body').innerHTML=`<p class="hi">${catIco('ram')}</p><h3>¿Cuánta memoria RAM tengo?</h3>
     <p><b>En Windows (lo más rápido):</b> presiona <b>Ctrl + Shift + Esc</b> para abrir el Administrador de tareas → pestaña <b>Rendimiento</b> → <b>Memoria</b>.</p>
     <ul style="margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.6"><li>Arriba a la derecha aparece el <b>total</b> (por ejemplo «16,0 GB»).</li><li>Abajo, <b>Ranuras usadas</b> dice cuántos módulos tienes y cuántas ranuras tiene la placa (por ejemplo «2 de 4»).</li><li><b>Velocidad</b> indica los MHz (por ejemplo «3200 MHz»).</li></ul>
     <p><b>Otra forma:</b> Configuración → Sistema → Información → «RAM instalada».</p>
@@ -1490,7 +1581,7 @@ function stoHint(){ const t=$('u-sto').value, c=+$('u-scap').value||0, f=$('u-sf
   if(f==='full') w.push('casi lleno: Windows se pone lento');
   $('u-sto-h').innerHTML=w.length?`<span style="color:var(--warn)">${w.join(' · ')}</span>`:(c||f?'<span>Tu almacenamiento se ve bien.</span>':''); }
 function showStoHow(){
-  $('hdlg-body').innerHTML=`<p class="hi">💾</p><h3>¿Qué disco tengo y cuánto espacio me queda?</h3>
+  $('hdlg-body').innerHTML=`<p class="hi">${catIco('sto')}</p><h3>¿Qué disco tengo y cuánto espacio me queda?</h3>
     <p><b>Tipo y capacidad:</b> presiona <b>Ctrl + Shift + Esc</b> → pestaña <b>Rendimiento</b> → <b>Disco 0</b> (y Disco 1, 2… si tienes más).</p>
     <ul style="margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.6"><li>Arriba a la derecha aparece el modelo, y debajo del gráfico el <b>tipo</b>: «SSD (NVMe)», «SSD» o «HDD».</li><li>Abajo dice la <b>capacidad</b> (un disco de 1 TB aparece como unos 931 GB, es normal).</li><li>El disco que dice <b>«Disco del sistema: Sí»</b> es tu disco principal.</li></ul>
     <p><b>Espacio libre:</b> abre el Explorador de archivos (Windows + E) → <b>Este equipo</b>. La barra de «Disco local (C:)» muestra cuánto te queda; si está en rojo, está casi lleno.</p>
@@ -1581,12 +1672,12 @@ function renderCatalog(){
   $('c-cats').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(CV.cat!==b.dataset.k){ CV={...CV,cat:b.dataset.k,f:'',rel:null,n:60,sort:isPerfCat(b.dataset.k)?'val':'p',q:''}; $('c-q').value=''; } renderCatalog(); });
   const fv=[...new Set(DB[c].map(x=>facetOf(c,x)))].sort();
   $('c-f').innerHTML=`<option value="">${facetLbl[c]}: todos</option>`+fv.map(v=>`<option ${v===CV.f?'selected':''}>${esc(v)}</option>`).join('');
-  $('c-sort').innerHTML=[['val',isPerfCat(c)?'FPS por peso':'Mejor relación'],['perf',isPerfCat(c)?'Más FPS':{ram:'Capacidad',sto:'Capacidad',psu:'Potencia',cool:'Capacidad',fan:'Flujo de aire'}[c]||'Rendimiento'],['p','Precio ↑'],['pd','Precio ↓']].filter(o=>o[0]!=='perf'&&o[0]!=='val'||perfOf(c,DB[c][0])!=null).map(([v,l])=>`<option value="${v}" ${v===CV.sort?'selected':''}>${l}</option>`).join('');
+  $('c-sort').innerHTML=[['val',isPerfCat(c)?'FPS por peso':'Mejor relación'],['perf',isPerfCat(c)?'Más FPS':{ram:'Capacidad',sto:'Capacidad',psu:'Potencia',cool:'Capacidad',fan:'Flujo de aire'}[c]||'Rendimiento'],['p','Menor precio'],['pd','Mayor precio']].filter(o=>o[0]!=='perf'&&o[0]!=='val'||perfOf(c,DB[c][0])!=null).map(([v,l])=>`<option value="${v}" ${v===CV.sort?'selected':''}>${l}</option>`).join('');
   if(!$('c-sort').value) { CV.sort='p'; $('c-sort').value='p'; }
   $('c-mine').checked=CV.mine;
   $('c-old').checked=CV.old;
   const r=CV.rel&&IDX[CV.rel.cat][CV.rel.id];
-  $('c-rel').innerHTML=r?`<span class="chip on">Compatibles con: ${esc(r.n)} <button class="lnk" id="c-relx" title="Quitar filtro">✕</button></span>`:'';
+  $('c-rel').innerHTML=r?`<span class="chip on">Compatibles con: ${esc(r.n)} <button class="lnk" id="c-relx" title="Quitar filtro" aria-label="Quitar filtro">${ico('x')}</button></span>`:'';
   if(r) $('c-relx').onclick=()=>{ CV.rel=null; renderCatalog(); };
   $('c-res').value=String(CV.res); $('c-res').classList.toggle('na',!isPerfCat(c)); $('c-res').disabled=!isPerfCat(c);
   $('c-note').textContent=c==='gpu'?'Puntuación = FPS promedio estimados en 11 juegos a 1080p, 1440p y 4K, con el procesador más rápido de la base para que no limite a la tarjeta.':c==='cpu'?'Puntuación = FPS promedio estimados en 11 juegos a 1080p, 1440p y 4K que el procesador puede entregar con la tarjeta más potente (RTX 5090). En 4K casi todos rinden parecido porque manda la tarjeta.':'';
@@ -1627,7 +1718,7 @@ function rankInfo(c,x){ if(!isPerfCat(c)) return ''; const k=(y,r=CV.res)=>perfO
 
 function pairMatrix(c,x){
   const st={ok:'Equilibrado',cpu:'Limita el procesador',gpu:'Procesador sobrado'};
-  const cell=s=>`<td class="st-${s.st}" title="${esc(s.txt)}" data-t="${esc(s.txt)} · ~${s.avg} FPS promedio">${s.avg} <span>${s.st==='ok'?'✓':s.st==='cpu'?'⚠':'○'}</span></td>`;
+  const cell=s=>`<td class="st-${s.st}" title="${esc(s.txt)}" data-t="${esc(s.txt)} · ~${s.avg} FPS promedio">${s.avg} <span>${ico(s.st==='ok'?'check':s.st==='cpu'?'alert':'ring')}</span></td>`;
   let rows, head;
   if(c==='cpu'){
     const reps=repsByScore(PRE.gpu,g=>g.s,[15,25,32,38,45,55,62,74,86,125]);
@@ -1637,7 +1728,7 @@ function pairMatrix(c,x){
     head='Con el procesador'; rows=reps.map(p=>`<tr><td><button class="lnk" data-go="cpu:${p.id}">${esc(p.n.replace(/^(AMD|Intel) /,''))}</button></td>${[1080,1440,2160].map(r=>cell(pairState(p,x,r))).join('')}</tr>`);
   }
   return `<table class="pm"><tr><th>${head}</th><th>1080p</th><th>1440p</th><th>4K</th></tr>${rows.join('')}</table>
-    <p class="est" style="margin:6px 0 0">FPS promedio estimados en 11 juegos. <span class="st-ok">✓ equilibrado</span> · <span class="st-cpu">⚠ el procesador limita a la tarjeta</span> · <span class="st-gpu">○ la tarjeta es el límite y el procesador tiene margen (normal en 4K)</span>. Pasa el cursor o toca una celda para ver el detalle.</p>`;
+    <p class="est" style="margin:6px 0 0">FPS promedio estimados en 11 juegos. <span class="st-ok">${ico('check')} equilibrado</span> · <span class="st-cpu">${ico('alert')} el procesador limita a la tarjeta</span> · <span class="st-gpu">${ico('ring')} la tarjeta es el límite y el procesador tiene margen (normal en 4K)</span>. Pasa el cursor o toca una celda para ver el detalle.</p>`;
 }
 function perfSection(c,x){
   if(c==='gpu'){
@@ -1678,7 +1769,7 @@ function openDetail(c,id,silent){
   const x=IDX[c][id]; if(!x) return;
   CV.sel={cat:c,id};
   const d=$('c-det');
-  d.innerHTML=`<div class="cd-top"><button class="btn sec sm cd-back" id="c-back">← Volver</button><span class="tag">${CAT_LBL[c]}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span></div>
+  d.innerHTML=`<div class="cd-top"><button class="btn sec sm cd-back" id="c-back">${ico('back')} Volver</button><span class="tag">${CAT_LBL[c]}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span></div>
     <h2 class="cd-n">${esc(x.n)}</h2>
     ${x.old?`<div class="cd-pr"><div><b><span class="oldtag" style="font-size:13px">Descontinuado</span></b><small>Ya no se vende en tiendas chilenas. Sirve para saber cuánto rinde y con qué es compatible si ya lo tienes.</small></div>
       <div class="cd-act"><button class="btn" id="c-add">Agregar al armador (ya lo tengo)</button></div></div>`:`<div class="cd-pr"><div><b>${money(x.p)}</b><small>transferencia en ${esc(x.of[0][0])} · ${money(x.of[0][2])} con tarjeta</small></div>
@@ -1718,15 +1809,15 @@ function openFromHash(){
 
 /* ================= MENÚ PRINCIPAL · MODO PRINCIPIANTE / EXPERTO ================= */
 const EXPL={
- fan:{i:'🌀',t:'Ventiladores de gabinete',que:'Mueven el aire dentro del gabinete: los de adelante (o abajo) meten aire fresco y los de atrás (o arriba) sacan el aire caliente. Así la tarjeta de video, el procesador y la placa trabajan más frías y sin perder rendimiento.',fija:'El tamaño (120 o 140 mm) debe coincidir con los espacios del gabinete, y conviene que no superen los que caben. Flujo de aire (CFM) alto para el frente; presión estática (mmH₂O) alta si van detrás de un filtro o de un radiador. Menos dBA es más silencioso. Los de 4 pines (PWM) dejan que la placa ajuste su velocidad sola.',ej:'Lo básico: 2 adelante metiendo aire y 1 atrás sacándolo. Muchos gabinetes ya traen de 1 a 4 incluidos. Los ARGB tienen luces que se controlan desde la placa o un control propio.'},
- cpu:{i:'🧠',t:'Procesador (CPU)',que:'Es el cerebro del computador: ejecuta los programas y coordina a las demás piezas.',fija:'Para jugar importa su velocidad por núcleo (los AMD «X3D» son los mejores en juegos); para editar video o renderizar importan los núcleos. Debe tener el mismo socket que la placa madre (por ejemplo AM5 o LGA1700).',ej:'En AMD: Ryzen 3 < Ryzen 5 < Ryzen 7 < Ryzen 9. En Intel: Core i3 < i5 < i7 < i9. Un Ryzen 5 o Core i5 alcanza para la mayoría de los juegos.'},
- gpu:{i:'🎮',t:'Tarjeta de video (GPU)',que:'Dibuja las imágenes que ves en pantalla. En juegos es la pieza que más influye en los FPS (cuadros por segundo).',fija:'Su potencia, su memoria de video (VRAM: 8 GB es justo hoy; 12 a 16 GB es lo recomendable para 1440p) y que quepa en el gabinete. Necesita una fuente con potencia suficiente.',ej:'NVIDIA GeForce RTX y AMD Radeon RX: dentro de una misma serie, a mayor número más potente (RTX 5060 < RTX 5070 < RTX 5080).'},
- mb:{i:'🧩',t:'Placa madre',que:'Es la base donde se conectan todas las piezas.',fija:'Debe tener el mismo socket que el procesador y usar el mismo tipo de RAM (DDR4 o DDR5). Su tamaño (ATX, Micro-ATX o Mini-ITX) tiene que caber en el gabinete.',ej:'El chipset indica la gama: A o H = básica, B = media (la más recomendable), X o Z = alta.'},
- ram:{i:'⚡',t:'Memoria RAM',que:'Memoria rápida y temporal donde el PC guarda lo que está usando en ese momento.',fija:'16 GB es lo mínimo para jugar; 32 GB para trabajar o tener muchas cosas abiertas. Usa dos módulos (doble canal) y el tipo que pide tu placa: DDR4 o DDR5.',ej:'32 GB (2 × 16 GB) DDR5-6000 es lo ideal en un PC gamer nuevo con Ryzen.'},
- sto:{i:'💾',t:'Almacenamiento',que:'Donde quedan guardados el sistema, los juegos y tus archivos aunque apagues el PC.',fija:'Usa un SSD NVMe para el sistema y los juegos: es varias veces más rápido que un disco duro. 1 TB alcanza para Windows y varios juegos grandes.',ej:'Un disco duro (HDD) sirve como segundo disco para guardar fotos y videos.'},
- psu:{i:'🔌',t:'Fuente de poder',que:'Toma la electricidad del enchufe y alimenta a todas las piezas.',fija:'Que tenga potencia de sobra (la página te dice cuánta necesitas) y certificación 80+ Bronze o mejor. Una fuente de mala calidad puede dañar el equipo.',ej:'Una de 650 W 80+ Bronze alcanza para la mayoría de los PCs gamer de gama media.'},
- case:{i:'🗄️',t:'Gabinete',que:'La caja que contiene y protege las piezas, y deja circular el aire.',fija:'Que quepan la placa (formato), la tarjeta de video (largo en mm) y el disipador (alto). Un frente con rejilla ventila mejor.',ej:'El gabinete «ATX mid tower» es el tamaño más común y el más fácil de armar.'},
- cool:{i:'❄️',t:'Disipador',que:'Enfría el procesador para que no se caliente ni pierda rendimiento.',fija:'Algunos procesadores traen uno en la caja; los más potentes necesitan uno aparte. Debe ser compatible con el socket y caber en el gabinete.',ej:'Por aire (una torre con ventilador) es lo más simple; la refrigeración líquida es para procesadores muy potentes.'},
+ fan:{i:'',t:'Ventiladores de gabinete',que:'Mueven el aire dentro del gabinete: los de adelante (o abajo) meten aire fresco y los de atrás (o arriba) sacan el aire caliente. Así la tarjeta de video, el procesador y la placa trabajan más frías y sin perder rendimiento.',fija:'El tamaño (120 o 140 mm) debe coincidir con los espacios del gabinete, y conviene que no superen los que caben. Flujo de aire (CFM) alto para el frente; presión estática (mmH₂O) alta si van detrás de un filtro o de un radiador. Menos dBA es más silencioso. Los de 4 pines (PWM) dejan que la placa ajuste su velocidad sola.',ej:'Lo básico: 2 adelante metiendo aire y 1 atrás sacándolo. Muchos gabinetes ya traen de 1 a 4 incluidos. Los ARGB tienen luces que se controlan desde la placa o un control propio.'},
+ cpu:{i:'',t:'Procesador (CPU)',que:'Es el cerebro del computador: ejecuta los programas y coordina a las demás piezas.',fija:'Para jugar importa su velocidad por núcleo (los AMD «X3D» son los mejores en juegos); para editar video o renderizar importan los núcleos. Debe tener el mismo socket que la placa madre (por ejemplo AM5 o LGA1700).',ej:'En AMD: Ryzen 3 < Ryzen 5 < Ryzen 7 < Ryzen 9. En Intel: Core i3 < i5 < i7 < i9. Un Ryzen 5 o Core i5 alcanza para la mayoría de los juegos.'},
+ gpu:{i:'',t:'Tarjeta de video (GPU)',que:'Dibuja las imágenes que ves en pantalla. En juegos es la pieza que más influye en los FPS (cuadros por segundo).',fija:'Su potencia, su memoria de video (VRAM: 8 GB es justo hoy; 12 a 16 GB es lo recomendable para 1440p) y que quepa en el gabinete. Necesita una fuente con potencia suficiente.',ej:'NVIDIA GeForce RTX y AMD Radeon RX: dentro de una misma serie, a mayor número más potente (RTX 5060 < RTX 5070 < RTX 5080).'},
+ mb:{i:'',t:'Placa madre',que:'Es la base donde se conectan todas las piezas.',fija:'Debe tener el mismo socket que el procesador y usar el mismo tipo de RAM (DDR4 o DDR5). Su tamaño (ATX, Micro-ATX o Mini-ITX) tiene que caber en el gabinete.',ej:'El chipset indica la gama: A o H = básica, B = media (la más recomendable), X o Z = alta.'},
+ ram:{i:'',t:'Memoria RAM',que:'Memoria rápida y temporal donde el PC guarda lo que está usando en ese momento.',fija:'16 GB es lo mínimo para jugar; 32 GB para trabajar o tener muchas cosas abiertas. Usa dos módulos (doble canal) y el tipo que pide tu placa: DDR4 o DDR5.',ej:'32 GB (2 × 16 GB) DDR5-6000 es lo ideal en un PC gamer nuevo con Ryzen.'},
+ sto:{i:'',t:'Almacenamiento',que:'Donde quedan guardados el sistema, los juegos y tus archivos aunque apagues el PC.',fija:'Usa un SSD NVMe para el sistema y los juegos: es varias veces más rápido que un disco duro. 1 TB alcanza para Windows y varios juegos grandes.',ej:'Un disco duro (HDD) sirve como segundo disco para guardar fotos y videos.'},
+ psu:{i:'',t:'Fuente de poder',que:'Toma la electricidad del enchufe y alimenta a todas las piezas.',fija:'Que tenga potencia de sobra (la página te dice cuánta necesitas) y certificación 80+ Bronze o mejor. Una fuente de mala calidad puede dañar el equipo.',ej:'Una de 650 W 80+ Bronze alcanza para la mayoría de los PCs gamer de gama media.'},
+ case:{i:'',t:'Gabinete',que:'La caja que contiene y protege las piezas, y deja circular el aire.',fija:'Que quepan la placa (formato), la tarjeta de video (largo en mm) y el disipador (alto). Un frente con rejilla ventila mejor.',ej:'El gabinete «ATX mid tower» es el tamaño más común y el más fácil de armar.'},
+ cool:{i:'',t:'Disipador',que:'Enfría el procesador para que no se caliente ni pierda rendimiento.',fija:'Algunos procesadores traen uno en la caja; los más potentes necesitan uno aparte. Debe ser compatible con el socket y caber en el gabinete.',ej:'Por aire (una torre con ventilador) es lo más simple; la refrigeración líquida es para procesadores muy potentes.'},
 };
 const GLOS=[
  ['FPS','Cuadros por segundo que muestra un juego. Desde 60 FPS se ve fluido; 144 o más es ideal para juegos competitivos.'],
@@ -1750,9 +1841,9 @@ const ICON_HOME='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" str
 const MART={nuevo:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="28" width="22" height="14" rx="3"/><path d="M18 42v3M24 42v3M30 42v3M18 25v3M30 25v3"/><path d="M24 28V16"/><path d="M24 19c0-6 5-10 12-10 0 7-5 10-12 10z" fill="rgba(255,255,255,.25)"/><path d="M24 22c0-5-4-8-10-8 0 6 4 8 10 8z" fill="rgba(255,255,255,.25)"/></svg>',experto:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 7a9 9 0 0 0-8 12L8 33a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 3-5-5 3-6z"/><circle cx="35" cy="35" r="6"/><path d="M35 26v3M35 41v3M26 35h3M41 35h3"/></svg>',a:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11c6-2 12-1 18 3 6-4 12-5 18-3v27c-6-2-12-1-18 3-6-4-12-5-18-3z"/><path d="M24 14v27"/><rect x="11" y="19" width="8" height="8" rx="1.5"/><path d="M29 20h8M29 25h8M29 30h6M11 32h8"/></svg>',w:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="18" height="34" rx="3"/><rect x="13" y="13" width="10" height="13" rx="1.5"/><circle cx="18" cy="35" r="2.2"/><path d="M36 9v8M32 13h8M38 25v6M35 28h6M33 36v4M31 38h4"/></svg>',u:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="20" width="20" height="20" rx="3"/><rect x="14" y="25" width="10" height="10" rx="1.5"/><path d="M14 16v4M24 16v4M14 40v4M24 40v4"/><path d="M38 30V8M31 15l7-7 7 7"/></svg>',c:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="12"/><path d="M29 29l11 11"/><rect x="14" y="16" width="12" height="8" rx="1.5"/><path d="M16 16v-2M20 16v-2M24 16v-2"/></svg>',b:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="18" height="34" rx="3"/><rect x="11" y="12" width="10" height="12" rx="1.5"/><circle cx="16" cy="34" r="2"/><path d="M37 14a6 6 0 0 0-5 8l-6 6a2.5 2.5 0 0 0 4 4l6-6a6 6 0 0 0 8-5l-4 2-3-3 2-4z"/></svg>',g:'<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h20M8 24h12M8 34h24"/><circle cx="32" cy="14" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="36" cy="34" r="4"/><path d="M38 6l1.5 3 3 1.5-3 1.5L38 15l-1.5-3-3-1.5 3-1.5z"/></svg>'};
 function renderMenu(){
   const opt=(id,g,t,d,n)=>`<button class="mcard" data-go="${id}">${n?`<span class="gstep">${n}</span>`:''}<span class="mart ${g}">${MART[id]}</span><b>${t}</b><span>${d}</span></button>`;
-  const hero=`<div class="mhero"><h1>Arma tu PC ideal con precios de Chile</h1>
+  const hero=`<div class="mhero"><img class="mlogo" src="img/imagotipo-420.webp" alt="MiCompu Build: un tejón abrazando una tarjeta de video" width="350" height="420"><div class="mhtxt"><h1>Arma tu PC ideal con precios de Chile</h1>
     <p>Revisamos la compatibilidad, estimamos los FPS y comparamos precios de tiendas chilenas. Gratis y sin registrarte.</p>
-    <div class="mcta"><button class="btn big" id="m-cta">Arma tu PC ahora</button><button class="lnk" id="m-cta2">Ya sé lo que quiero: ir al Armador</button></div></div>`;
+    <div class="mcta"><button class="btn big" id="m-cta">Arma tu PC ahora</button><button class="lnk" id="m-cta2">Ya sé lo que quiero: ir al Armador</button></div></div></div>`;
   const q=`<div class="mq"><h2 class="mqh">¿Qué tanto sabes de computadores?</h2><p class="muted">Así adaptamos MiCompu Build a ti. Puedes cambiarlo cuando quieras.</p>
     <div class="mchoice">
       <button class="mbig ${MODE==='nuevo'?'on':''}" data-mode="nuevo"><span class="mart ga">${MART.nuevo}</span><b>Soy nuevo o sé poco</b><span>Te guiamos paso a paso con preguntas simples y te explicamos para qué sirve cada pieza.</span></button>
@@ -1811,9 +1902,9 @@ let WZ={step:0,ans:{}};
 const WZ_GAMES={comp:[2,3,1,5],exig:[0,4,7,10],todo:[1,2,4,0]};
 function wzSteps(){
   const a=WZ.ans, gamer=a.use==='gaming'||a.use==='stream';
-  const s=[{k:'use',q:'¿Para qué vas a usar el PC?',o:[['gaming','🎮','Jugar','Juegos de PC.'],['stream','📡','Jugar y transmitir o grabar','Streaming en Twitch/YouTube o grabar partidas.'],['work','🎬','Editar video, diseñar o 3D','Programas pesados como Premiere, DaVinci, Blender.'],['office','📚','Estudiar, trabajar o navegar','Office, videollamadas, internet, películas.']]}];
-  if(gamer) s.push({k:'games',q:'¿Qué tipo de juegos te gustan?',o:[['comp','🎯','Competitivos','Valorant, Counter-Strike 2, Fortnite, Apex: lo importante es tener muchos FPS.'],['exig','🌆','Juegos nuevos con mucho detalle','Cyberpunk, Warzone, Red Dead Redemption 2: piden más tarjeta de video.'],['todo','🎲','De todo un poco','Una mezcla de ambos.']]});
-  if(a.use!=='office') s.push({k:'res',q:'¿Qué pantalla tienes o piensas comprar?',o:[['1080','🖥️','Full HD (1080p)','La más común. Si no sabes, probablemente es esta.'],['1440','🖥️','2K (1440p)','Más nítida; pide una tarjeta más potente.'],['2160','📺','4K','La más exigente; solo para equipos de gama alta.'],['nose','❓','No sé','Usaremos Full HD, que es la más común.']]});
+  const s=[{k:'use',q:'¿Para qué vas a usar el PC?',o:[['gaming','gamepad','Jugar','Juegos de PC.'],['stream','broadcast','Jugar y transmitir o grabar','Streaming en Twitch/YouTube o grabar partidas.'],['work','film','Editar video, diseñar o 3D','Programas pesados como Premiere, DaVinci, Blender.'],['office','book','Estudiar, trabajar o navegar','Office, videollamadas, internet, películas.']]}];
+  if(gamer) s.push({k:'games',q:'¿Qué tipo de juegos te gustan?',o:[['comp','target','Competitivos','Valorant, Counter-Strike 2, Fortnite, Apex: lo importante es tener muchos FPS.'],['exig','city','Juegos nuevos con mucho detalle','Cyberpunk, Warzone, Red Dead Redemption 2: piden más tarjeta de video.'],['todo','dice','De todo un poco','Una mezcla de ambos.']]});
+  if(a.use!=='office') s.push({k:'res',q:'¿Qué pantalla tienes o piensas comprar?',o:[['1080','monitor','Full HD (1080p)','La más común. Si no sabes, probablemente es esta.'],['1440','monitor2','2K (1440p)','Más nítida; pide una tarjeta más potente.'],['2160','tv','4K','La más exigente; solo para equipos de gama alta.'],['nose','question','No sé','Usaremos Full HD, que es la más común.']]});
   s.push({k:'bud',q:'¿Cuánto quieres gastar en total?'});
   return s;
 }
@@ -1830,10 +1921,10 @@ function renderWizard(){
       <p class="muted" style="margin:14px 0 6px">O escribe tu presupuesto (${CUR}):</p><div style="display:flex;gap:8px"><input type="number" id="w-bud" value="${CUR==='USD'?Math.round(cur/rate()):cur}" step="${CUR==='USD'?50:10000}" style="flex:1"><button class="btn" id="w-go">Ver mi PC</button></div>
       <p class="est" style="margin:10px 0 0">Incluye todas las piezas del PC (sin monitor, teclado, mouse ni Windows).</p>`;
   } else {
-    body=`<div class="wopts">${st.o.map(([v,ic,t,d])=>`<button class="wopt ${WZ.ans[st.k]===v?'on':''}" data-v="${v}"><span class="mi">${ic}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
+    body=`<div class="wopts">${st.o.map(([v,ic,t,d])=>`<button class="wopt ${WZ.ans[st.k]===v?'on':''}" data-v="${v}"><span class="mi wico">${ico(ic)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
   }
   el.innerHTML=`<div class="card wcard">${prog}<h2 class="wq">${st.q}</h2>${body}
-    <div class="wnav">${i>0?'<button class="btn sec" id="w-back">← Atrás</button>':'<button class="btn sec" id="w-menu">← Menú</button>'}</div></div>`;
+    <div class="wnav">${i>0?'<button class="btn sec" id="w-back">'+ico('back')+' Atrás</button>':'<button class="btn sec" id="w-menu">'+ico('back')+' Menú</button>'}</div></div>`;
   el.querySelectorAll('.wopt').forEach(b=>b.onclick=()=>{ const v=b.dataset.v; if(st.k==='bud'){ WZ.ans.bud=+v; $('w-bud').value=CUR==='USD'?Math.round(+v/rate()):v; el.querySelectorAll('.wopt').forEach(x=>x.classList.toggle('on',x===b)); return; }
     WZ.ans[st.k]=v; if(st.k==='use'){ delete WZ.ans.bud; if(v==='office'){ delete WZ.ans.res; delete WZ.ans.games; } } WZ.step=i+1; renderWizard(); window.scrollTo({top:0,behavior:'smooth'}); });
   if($('w-go')) $('w-go').onclick=()=>{ const raw=+$('w-bud').value||0; WZ.ans.bud=CUR==='USD'?raw*rate():raw; WZ.step=i+1; renderWizard(); window.scrollTo({top:0,behavior:'smooth'}); };
@@ -1879,7 +1970,7 @@ function renderWizardResult(){
   el.innerHTML=`<div class="card wcard"><p class="muted" style="margin:0">Tu PC recomendado para ${usoTxt}</p>
     <h2 class="wq" style="margin-bottom:4px">${money(c.t)} <small class="muted" style="font-size:14px;font-weight:500">pagando por transferencia</small></h2>
     ${opts.length>1?`<div class="seg" style="margin:8px 0"><button data-p="0" class="${WZPICK===0?'on':''}">Recomendado (mejor precio)</button><button data-p="1" class="${WZPICK===1?'on':''}">Más potente · ${money(opts[1][0].t)}</button></div>`:''}
-    <p class="${nE?'':'st-ok'}" style="margin:6px 0 0">${nE?'⚠ Revisa la compatibilidad en el armador.':'✓ Todas las piezas son compatibles entre sí.'} Te sobran ${money((a.bud||0)-c.t)} del presupuesto.</p>
+    <p class="${nE?'':'st-ok'}" style="margin:6px 0 0">${nE?ico('alert')+' Revisa la compatibilidad en el armador.':ico('check')+' Todas las piezas son compatibles entre sí.'} Te sobran ${money((a.bud||0)-c.t)} del presupuesto.</p>
     ${exp}${work}
     <h4>Las piezas de tu PC</h4>
     <div class="wparts">${CATS.map(([k,l])=>{ const x=get(b,k); const e=EXPL[k];
@@ -1894,6 +1985,7 @@ function renderWizardResult(){
   $('w-restart').onclick=()=>{ WZ={step:0,ans:{}}; WZPICK=0; renderWizard(); };
 }
 function initMenu(){
+  for(const k in EXPL) EXPL[k].i=catIco(k);
   initAnalytics();
   document.body.classList.toggle('nuevo',MODE==='nuevo'); document.body.classList.toggle('experto',MODE==='experto');
   $('t-m').onclick=()=>goSection('m');
@@ -1985,7 +2077,7 @@ function p3build(){
 function p3html(){
   return `<div class="card p3card"><h3>Así se ve un PC por dentro</h3><p class="muted" style="margin-top:-6px">Modelo 3D de una torre con el panel lateral de vidrio. Arrastra para girarlo, usa la rueda o pellizca para acercar, y toca cada pieza.</p>
   <div class="p3wrap"><div class="p3" id="p3"><canvas id="p3-cv" role="img" aria-label="Modelo 3D de una torre de PC por dentro: procesador, disipador, placa madre, RAM, tarjeta de video, almacenamiento, fuente de poder, gabinete y ventiladores. Arrastra para girarlo y toca una pieza para ver qué hace."></canvas>${Object.entries(P3_ANCH).map(([k])=>`<div class="p3l" data-p="${k}"><span>${EXPL[k].i}</span>${P3_SHORT[k]}</div>`).join('')}
-    <div class="p3ctl"><button class="btn sec sm" id="p3-auto">⏸ Pausar giro</button><button class="btn sec sm" id="p3-reset">↺ Vista inicial</button></div></div>
+    <div class="p3ctl"><button class="btn sec sm" id="p3-auto">${ico('pause')} Pausar giro</button><button class="btn sec sm" id="p3-reset">${ico('reset')} Vista inicial</button></div></div>
     <div class="p3side"><div class="p3chips">${CAT_ORDER.map(k=>`<button data-k="${k}">${EXPL[k].i} ${P3_SHORT[k]}</button>`).join('')}</div><div class="p3info" id="p3-info"></div></div></div></div>`;
 }
 function p3select(k){
@@ -2012,7 +2104,7 @@ function initP3(){
 }
 function initP3Real(){
   const w=$('p3'); if(!w) return;
-  const autoBtn=()=>{ $('p3-auto').textContent=P3.auto?'⏸ Pausar giro':'▶ Girar'; };
+  const autoBtn=()=>{ $('p3-auto').innerHTML=P3.auto?ico('pause')+' Pausar giro':ico('play')+' Girar'; };
   document.querySelectorAll('.p3chips button').forEach(b=>b.onclick=()=>{ P3.auto=false; autoBtn(); if(P3.ctl) P3.ctl.autoRotate=false; p3select(P3.sel===b.dataset.k?null:b.dataset.k); });
   w.querySelectorAll('.p3l').forEach(l=>l.onclick=e=>{ e.stopPropagation(); P3.auto=false; autoBtn(); if(P3.ctl) P3.ctl.autoRotate=false; p3select(P3.sel===l.dataset.p?null:l.dataset.p); });
   let T=window.THREE, rd;
@@ -2160,6 +2252,8 @@ function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); c
 function find(c,re,extra=()=>true){ return cheapest(DB[c].filter(x=>re.test(x.n)&&extra(x))); }
 
 let DATA_READY=false, PENDING=null;
+document.querySelectorAll('.homel2').forEach(a=>a.onclick=e=>{ e.preventDefault(); goSection('m'); });
+$('home-link').onclick=e=>{ e.preventDefault(); try{ history.replaceState(null,'',location.pathname); }catch(_){} if(window.closeReport) try{ closeReport(); }catch(_){} if(PK) try{ closePicker(); }catch(_){} goSection('m'); };
 async function boot(){
   // el inicio no necesita los datos: se muestra de inmediato mientras se descargan los precios
   const earlyMenu=!/^#(mejorar|pieza-)/.test(location.hash)&&(location.hash==='#inicio'||!MODE||MODE==='nuevo');
