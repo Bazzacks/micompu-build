@@ -498,14 +498,14 @@ body.mobile .mlogo{width:150px}
 
 .planw{background:radial-gradient(400px 300px at 50% 40%,rgba(123,92,255,.12),transparent 70%),var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;justify-content:center}
 #plan{width:100%;max-width:330px;height:auto;display:block}
-#plan .pp{cursor:pointer;fill:#2a2340;stroke:#5a5174;stroke-width:1.6;transition:fill .25s,stroke .25s,filter .25s;outline:none}
-#plan .pp.off{stroke-dasharray:4 3}
-#plan .pp.on{stroke-width:2.2;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 0%,transparent))}
-#plan .pp:hover,#plan .pp:focus-visible{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,79,163,.55))}
-#plan .pp .thin{fill:none;stroke-width:1.2;stroke-dasharray:none;opacity:.8}
-#plan .pp .ring{fill:none;stroke-width:3}
-#plan .pp .frame{fill:rgba(12,7,23,.55);pointer-events:stroke;stroke-width:5}
-#plan .pp[data-c="case"].on .frame{fill:rgba(233,213,255,.06)}
+#plan .pp,.bsvg .pp{cursor:pointer;fill:#2a2340;stroke:#5a5174;stroke-width:1.6;transition:fill .25s,stroke .25s,filter .25s;outline:none}
+#plan .pp.off,.bsvg .pp.off{stroke-dasharray:4 3}
+#plan .pp.on,.bsvg .pp.on{stroke-width:2.2;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 0%,transparent))}
+#plan .pp:hover,#plan .pp:focus-visible,.bsvg .pp:hover,#plan .pp:focus-visible{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,79,163,.55))}
+#plan .pp .thin,.bsvg .pp .thin{fill:none;stroke-width:1.2;stroke-dasharray:none;opacity:.8}
+#plan .pp .ring,.bsvg .pp .ring{fill:none;stroke-width:3}
+#plan .pp .frame,.bsvg .pp .frame{fill:rgba(12,7,23,.55);pointer-events:stroke;stroke-width:5}
+#plan .pp[data-c="case"].on .frame,.bsvg .pp[data-c="case"].on .frame{fill:rgba(233,213,255,.06)}
 .plancap{min-height:22px;font-size:13px;margin:10px 2px 8px;line-height:1.5}.plancap .dot{margin-right:6px;vertical-align:-1px}
 .plancap .dot,.planleg .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .planleg{display:flex;flex-wrap:wrap;gap:6px}
@@ -534,9 +534,9 @@ html[data-theme=light] .logo .isot{filter:drop-shadow(0 3px 6px rgba(120,40,160,
 html[data-theme=light] .mlogo{filter:drop-shadow(0 14px 26px rgba(120,40,160,.22))}
 html[data-theme=light] .loadlogo{filter:drop-shadow(0 10px 24px rgba(120,40,160,.25))}
 html[data-theme=light] .planw{background:radial-gradient(400px 300px at 50% 40%,rgba(123,92,255,.10),transparent 70%),var(--panel2)}
-html[data-theme=light] #plan .pp{fill:#e4ddef;stroke:#a99cc0}
-html[data-theme=light] #plan .pp .frame{fill:rgba(255,255,255,.65)}
-html[data-theme=light] #plan .pp[data-c="case"].on .frame{fill:rgba(139,92,246,.07)}
+html[data-theme=light] #plan .pp,html[data-theme=light] .bsvg .pp{fill:#e4ddef;stroke:#a99cc0}
+html[data-theme=light] #plan .pp .frame,html[data-theme=light] .bsvg .pp .frame{fill:rgba(255,255,255,.65)}
+html[data-theme=light] #plan .pp[data-c="case"].on .frame,html[data-theme=light] .bsvg .pp[data-c="case"].on .frame{fill:rgba(139,92,246,.07)}
 html[data-theme=light] #plan text{fill:var(--txt)}
 html[data-theme=light] .p3{--txt:#f6eeff;--mut:#a998c4;--line:#352752;--panel2:#20163a;color:var(--txt)}
 html[data-theme=light] .modal{background:rgba(29,16,56,.45)}
@@ -553,6 +553,118 @@ body.mobile .theme{margin-left:auto}
 .pimg.err{background:var(--panel2);opacity:.6;padding:9px}
 .row .pimg.err{display:none}
 .pimg.ph{visibility:visible;background:var(--panel2)}
+
+/* ===== Movimiento, brillo y animación de armado ===== */
+/* animación «armando tu PC» (también visible con movimiento reducido, sin animar) */
+.bldanim{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:28px;align-items:center;padding:24px 28px;overflow:hidden;position:relative}
+.bld-stage{position:relative;display:grid;place-items:center}
+.bsvg{width:100%;max-width:240px;height:auto;position:relative;z-index:1}
+.bsvg .pp{cursor:default}
+.bld-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.35),rgba(45,226,230,.12) 55%,transparent 70%);filter:blur(18px);opacity:.5}
+.bld-txt h3{font-size:22px;margin-bottom:12px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bld-steps{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.bld-steps li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.bld-steps li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative}
+.bld-bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-bottom:8px}
+.bld-bar span{display:block;height:100%;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.bld-scan{position:absolute;left:6%;right:6%;height:3px;top:0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(45,226,230,.9),transparent);opacity:0;z-index:2}
+@media(max-width:640px){.bldanim{grid-template-columns:1fr;justify-items:center;text-align:left;padding:20px 16px}.bsvg{max-width:180px}.bld-txt{width:100%}}
+@media (prefers-reduced-motion: no-preference){
+  /* --- botones --- */
+  .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .2s,border-color .2s}
+  .btn::after{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .btn.sec::after{background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent 65%)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(255,79,163,.9),0 0 0 1px rgba(255,194,75,.25);filter:saturate(1.15) brightness(1.04)}
+  .btn.sec:hover{border-color:var(--acc);box-shadow:0 8px 22px -12px rgba(255,79,163,.7);filter:none}
+  .btn:hover::after{transform:translateX(130%)}
+  .btn:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+  .btn.big{animation:ctaGlow 3s ease-in-out infinite}
+  @keyframes ctaGlow{0%,100%{box-shadow:0 12px 30px -10px rgba(255,79,163,.85)}50%{box-shadow:0 14px 42px -8px rgba(255,154,60,.95),0 0 0 4px rgba(255,79,163,.12)}}
+  .tabs button,.seg button,.theme button,.chip{transition:background-color .2s,color .2s,transform .18s,box-shadow .25s}
+  .tabs button:hover:not(.on){color:var(--txt);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+  .tabs button.on{animation:pillIn .4s cubic-bezier(.2,.9,.3,1.3)}
+  @keyframes pillIn{from{transform:scale(.9)}to{transform:none}}
+  .tabs button:active,.seg button:active,.theme button:active,.chip:active{transform:scale(.94)}
+  .theme button[aria-pressed=true] svg{animation:spinIn .5s cubic-bezier(.2,.9,.3,1.3)}
+  @keyframes spinIn{from{transform:rotate(-90deg) scale(.6)}to{transform:none}}
+  /* --- tarjetas y piezas --- */
+  .pick{transition:border-color .2s,box-shadow .25s,transform .18s}
+  .pick:hover{transform:translateY(-1px);box-shadow:0 10px 24px -16px rgba(255,79,163,.9)}
+  .pico{transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+  .pick:hover .pico{transform:rotate(-8deg) scale(1.1)}
+  .ci{transition:border-color .2s,box-shadow .25s,transform .18s,background-color .2s}
+  .ci:hover{transform:translateY(-2px);box-shadow:0 12px 26px -18px rgba(255,79,163,.9)}
+  .pimg{transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+  .ci:hover .pimg,.row:hover .pimg{transform:scale(1.08) rotate(-2deg)}
+  .mbig,.mcard,.wopt{transition:border-color .2s,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .mbig:hover,.mcard:hover,.wopt:hover{transform:translateY(-4px)}
+  .mart{transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+  .mbig:hover .mart,.mcard:hover .mart{transform:rotate(-6deg) scale(1.08)}
+  .wopt.on{animation:popSel .35s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes popSel{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:none}}
+  /* luz que sigue al cursor */
+  .spot{position:relative;isolation:isolate}
+  .spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 20%,transparent),transparent 65%)}
+  .spot:hover::before{opacity:1}
+  /* onda al hacer clic */
+  .rip{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.55;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);animation:rip .6s ease-out forwards;z-index:3}
+  html[data-theme=light] .rip{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%)}
+  @keyframes rip{to{transform:scale(1);opacity:0}}
+  /* --- logo, portada y secciones --- */
+  .logo .isot{transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+  .homel:hover .isot{transform:rotate(-10deg) scale(1.12)}
+  .mlogo{animation:floaty 5.5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1deg)}}
+  .mhero h1{background-size:220% 100%!important;animation:shine 7s ease-in-out infinite}
+  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  main>section:not(.hide){animation:secIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes secIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .ci-b span,.gauge i{animation:barIn .7s cubic-bezier(.2,.8,.2,1) both}
+  .ci-b span{transform-origin:left}
+  @keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .gauge i{animation-name:fadeIn}
+  @keyframes fadeIn{from{opacity:0}}
+  /* pieza recién elegida en el Armador */
+  .row.just{animation:rowFlash 1.1s ease-out}
+  @keyframes rowFlash{0%{background:color-mix(in srgb,var(--acc) 22%,transparent)}100%{background:transparent}}
+  .row.just .pimg{animation:imgPop .55s cubic-bezier(.2,.9,.3,1.5)}
+  @keyframes imgPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+  #plan .pp.just{transform-box:fill-box;transform-origin:center;animation:partPop .7s cubic-bezier(.2,.9,.3,1.5)}
+  @keyframes partPop{0%{transform:scale(.85);filter:brightness(2) drop-shadow(0 0 14px #fff)}100%{transform:none}}
+  .toast.on{animation:toastIn .35s cubic-bezier(.2,.9,.3,1.3)}
+  @keyframes toastIn{from{transform:translate(-50%,14px) scale(.95)}}
+  /* --- animación de armado --- */
+  .bldanim{animation:secIn .35s ease-out}
+  .bsvg .pp{opacity:0;transform-box:fill-box;transform-origin:center;animation:partIn .55s cubic-bezier(.2,.9,.3,1.35) var(--d) forwards}
+  .bsvg .pp[data-c="case"]{animation-name:caseIn}
+  @keyframes partIn{0%{opacity:0;transform:translateY(-26px) scale(.7);filter:brightness(2.2)}60%{opacity:1;filter:brightness(1.6) drop-shadow(0 0 12px currentColor)}100%{opacity:1;transform:none;filter:none}}
+  @keyframes caseIn{0%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:none}}
+  .bld-glow{animation:glowBreath 1.6s ease-in-out infinite}
+  @keyframes glowBreath{50%{opacity:.95;transform:scale(1.08)}}
+  .bld-scan{animation:scan 1.5s ease-in-out .2s infinite}
+  @keyframes scan{0%{top:4%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:94%;opacity:0}}
+  .bld-steps li{opacity:.35;animation:stepOn .35s ease-out calc(var(--d) + .25s) forwards}
+  @keyframes stepOn{to{opacity:1;color:var(--txt)}}
+  .bld-steps li i::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc);transform:scale(0);animation:dotOn .4s cubic-bezier(.2,.9,.3,1.6) calc(var(--d) + .25s) forwards}
+  @keyframes dotOn{to{transform:scale(1)}}
+  .bld-bar span{animation:fill 1.85s cubic-bezier(.4,.1,.2,1) forwards}
+  @keyframes fill{to{transform:scaleX(1)}}
+  .bldanim.done{animation:bldOut .26s ease-in forwards}
+  .bldanim.done .bsvg{animation:caseFlash .26s ease-in}
+  @keyframes bldOut{to{opacity:0;transform:scale(.98)}}
+  @keyframes caseFlash{50%{filter:brightness(1.8) drop-shadow(0 0 22px rgba(255,79,163,.9))}}
+  /* --- aparición de la tabla de comparación --- */
+  .cmp-in .cmph{animation:secIn .45s ease-out both}
+  .cmp-in thead th.ch{animation:colIn .55s cubic-bezier(.2,.9,.3,1.3) both}
+  .cmp-in thead th.ch:nth-child(3){animation-delay:.08s}.cmp-in thead th.ch:nth-child(4){animation-delay:.16s}.cmp-in thead th.ch:nth-child(5){animation-delay:.24s}
+  @keyframes colIn{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+  .cmp-in tbody tr{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--ri,0) * .04s)}
+  @keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
+  .cmp-in td.rc{animation:cellGlow .9s ease-out both;animation-delay:calc(.45s + var(--ri,0) * .04s)}
+  @keyframes cellGlow{0%{box-shadow:inset 0 0 0 var(--c);background:transparent}50%{box-shadow:inset 3px 0 0 var(--c),0 0 18px -6px var(--c)}100%{}}
+  .crec .recb svg{animation:spinIn .6s .6s both}
+  .cmp th.ch .btn{transition:transform .18s,box-shadow .25s}
+}
 </style>
 </head>
 <body>
@@ -994,9 +1106,9 @@ const brandChip=b=>{ const f=PBRANDS.find(([x])=>x.toLowerCase()===b.toLowerCase
 /* ---- plano 2D del gabinete ---- */
 const PLAN_COL={cpu:'#ff4fa3',cool:'#2de2e6',mb:'#8b5cf6',ram:'#ffc24b',gpu:'#ff7a59',sto:'#60a5fa',psu:'#f87171',case:'#e9d5ff',fan:'#a3e635'};
 const PLAN_LBL={cpu:'Procesador',cool:'Disipador',mb:'Placa madre',ram:'Memoria RAM',gpu:'Tarjeta de video',sto:'Almacenamiento',psu:'Fuente de poder',case:'Gabinete',fan:'Ventiladores'};
-function planSVG(){
-  const on=c=>!!get(B,c), st=c=>on(c)?`fill:${PLAN_COL[c]}33;stroke:${PLAN_COL[c]};`:'', cls=c=>`pp ${on(c)?'on':'off'}`;
-  const g=(c,inner)=>`<g class="${cls(c)}" data-c="${c}" tabindex="0" role="button" aria-label="${PLAN_LBL[c]}: ${on(c)?esc(get(B,c).n):'sin elegir'}" style="${st(c)}">${inner}</g>`;
+function planSVG(b=B,all=false){
+  const on=c=>all||!!get(b,c), st=c=>on(c)?`fill:${PLAN_COL[c]}33;stroke:${PLAN_COL[c]};`:'', cls=c=>`pp ${on(c)?'on':'off'}`;
+  const g=(c,inner)=>`<g class="${cls(c)}" data-c="${c}" tabindex="0" role="button" aria-label="${PLAN_LBL[c]}: ${all?'pieza':on(c)?esc(get(b,c).n):'sin elegir'}" style="${st(c)}">${inner}</g>`;
   const fan=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r*.22}"/><path d="M${x} ${y-r*.22}c0-${r*.45} ${r*.25}-${r*.7} ${r*.62}-${r*.7}M${x+r*.2} ${y+r*.12}c${r*.4} ${r*.2} ${r*.6} ${r*.5} ${r*.3} ${r*.85}M${x-r*.2} ${y+r*.12}c-${r*.4} ${r*.25}-${r*.75} ${r*.2}-${r*.85}-${r*.12}"/>`;
   const gpuOn=on('gpu');
   return `<title id="plan-t">Plano del gabinete: las piezas elegidas aparecen en color y las que faltan en gris</title>
@@ -1012,7 +1124,7 @@ function planSVG(){
 }
 function renderPlan(){
   const svg=$('plan'); if(!svg) return;
-  svg.innerHTML=planSVG();
+  svg.innerHTML=planSVG(); JUST.forEach(c=>{ const g=svg.querySelector(`.pp[data-c="${c}"]`); if(g) g.classList.add('just'); });
   const cap=$('plancap'), show=c=>{ const x=get(B,c); cap.innerHTML=`<span class="dot" style="background:${x?PLAN_COL[c]:'var(--line)'}"></span><b>${PLAN_LBL[c]}</b>: ${x?esc(x.n):'<span class="muted">sin elegir — toca para elegir</span>'}`; };
   const def=()=>{ const n=Object.keys(PLAN_LBL).filter(c=>get(B,c)).length; cap.innerHTML=n?`<b>${n} de 9</b> piezas elegidas. Pasa el cursor o toca una pieza del plano.`:'<span class="muted">Todavía no eliges piezas: toca una del plano para empezar.</span>'; };
   def();
@@ -1026,10 +1138,12 @@ function renderPlan(){
   if(document.body.classList.contains('mobile')){ if(pc.previousElementSibling!==left){ left.after(pc); pc.style.marginTop='12px'; } }
   else if(pc.parentElement.id!=='b-right'){ $('b-right').prepend(pc); pc.style.marginTop=''; }
 }
+let PREVSEL=null, JUST=new Set();
 function renderParts(){
+  const cur={}; CATS.forEach(([c])=>{ const x=get(B,c); cur[c]=x?x.id:null; }); JUST=new Set(PREVSEL?CATS.map(([c])=>c).filter(c=>cur[c]&&cur[c]!==PREVSEL[c]):[]); PREVSEL=cur;
   const none=!CATS.some(([c])=>get(B,c));
   $('parts').innerHTML=(none?`<div class="bempty"><p><b>Tu armado está vacío.</b> Elige cada pieza tocando su casilla, o deja que te armemos uno.</p><button class="btn sm" data-goto="g">Generar por presupuesto</button><button class="btn sec sm" data-goto="w">Paso a paso</button></div>`:'')+CATS.map(([c,l])=>{ const sel=get(B,c);
-    return `<div class="row"><label><span class="lt">${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span>${sel?pimg(sel,96):''}${QK[c]&&sel?`<select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar" aria-label="Quitar">${ico('x')}</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
+    return `<div class="row${JUST.has(c)?' just':''}"><label><span class="lt">${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span>${sel?pimg(sel,96):''}${QK[c]&&sel?`<select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar" aria-label="Quitar">${ico('x')}</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
   $('parts').querySelectorAll('[data-goto]').forEach(bt=>bt.onclick=()=>goSection(bt.dataset.goto));
   $('parts').querySelectorAll('[data-tog]').forEach(bt=>bt.onclick=()=>{OPEN[bt.dataset.tog]=!OPEN[bt.dataset.tog]; renderParts();});
   $('parts').querySelectorAll('.pick').forEach(bt=>bt.onclick=()=>openPicker(bt.dataset.c));
@@ -1198,10 +1312,11 @@ function compareHTML(picks,opt,o={}){ // o.rec: índice de la opción recomendad
   const gameRows=games?GAMES.map((g,gi)=>metric(g.n,info.map(x=>x.f?x.f[gi].f:0),'high',v=>`${v}`)):[];
   CMP={cols,opt};
   const cell=(color,html,extra='')=>`<td${color?` style="--c:${color}" class="rc"`:''}${extra}>${html}</td>`;
-  const row=m=>{ const cs=rankColors(m.vals,m.better); return `<tr><th>${m.lbl}</th>${m.vals.map((v,i)=>cell(cs[i],m.fmt(v,i))).join('')}</tr>`; };
-  const prow=p=>{ const cs=rankColors(p.vals,'high'); return `<tr class="pr"><th>${p.l}</th>${p.items.map((x,i)=>cell(cs[i],x?`<span class="pn">${esc(x.n)}</span><small>${PM[p.k][1](x)}</small><small><a href="${esc(x.of[0][3])}" target="_blank" rel="noopener">${esc(x.of[0][0])}</a> · ${money(x.p)}</small>`:`<span class="muted">${p.k==='cool'?'Incluido con el procesador':'Gráficos integrados'}</span>`)).join('')}</tr>`; };
+  let RI=0; const rd=()=>` style="--ri:${Math.min(RI++,22)}"`;
+  const row=m=>{ const cs=rankColors(m.vals,m.better); return `<tr${rd()}><th>${m.lbl}</th>${m.vals.map((v,i)=>cell(cs[i],m.fmt(v,i))).join('')}</tr>`; };
+  const prow=p=>{ const cs=rankColors(p.vals,'high'); return `<tr class="pr"${rd()}><th>${p.l}</th>${p.items.map((x,i)=>cell(cs[i],x?`<span class="pn">${esc(x.n)}</span><small>${PM[p.k][1](x)}</small><small><a href="${esc(x.of[0][3])}" target="_blank" rel="noopener">${esc(x.of[0][0])}</a> · ${money(x.p)}</small>`:`<span class="muted">${p.k==='cool'?'Incluido con el procesador':'Gráficos integrados'}</span>`)).join('')}</tr>`; };
   const legend=Object.values(RANKPAL[Math.min(Math.max(cols.length,2),5)]);
-  return `<div class="${o.bare?'':'card '}cmpw">
+  return `<div class="${o.bare?'':'card '}cmpw${o.anim?' cmp-in':''}">
     <div class="cmph"><h3 style="margin:0">Comparación de ${cols.length} opciones <span class="muted" style="font-weight:400;font-size:13px">· ordenadas de mayor a menor precio</span></h3>
       <div class="cmpleg">${legend.map((c,i)=>`<span><i style="background:${c}"></i>${i===0?'Mejor':i===legend.length-1?'Peor':''}</span>`).join('')}<span class="muted">· sin color = iguales</span></div></div>
     <div class="cmps"><table class="cmp">
@@ -1214,12 +1329,33 @@ function compareHTML(picks,opt,o={}){ // o.rec: índice de la opción recomendad
     <p class="est" style="margin:10px 0 0">En cada fila, verde es la mejor opción y rojo la peor${cols.length>2?'; amarillo y naranjo quedan entre medio':''}. Precios de hoy en tiendas chilenas.</p></div>`;
 }
 function bindCompareLoad(root,picks,res){ root.querySelectorAll('[data-load]').forEach(bt=>bt.onclick=()=>{ B={...picks[+bt.dataset.load][0].b}; RES=res; tab('b'); render(); toast('Equipo cargado en el armador'); }); }
+/* ---- animación «armando tu PC» mientras se calculan las opciones ---- */
+const BUILD_ORDER=['case','mb','cpu','cool','ram','gpu','sto','psu','fan'];
+const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buildAnimHTML(title){
+  return `<div class="card bldanim" role="status" aria-live="polite"><div class="bld-stage"><div class="bld-glow"></div>
+    <svg viewBox="0 0 320 400" class="bsvg" aria-hidden="true">${planSVG({},true)}</svg><div class="bld-scan"></div></div>
+    <div class="bld-txt"><h3>${title}</h3><ul class="bld-steps">${BUILD_ORDER.map((c,i)=>`<li style="--d:${i*0.16}s;--pc:${PLAN_COL[c]}"><i></i>${PLAN_LBL[c]}</li>`).join('')}</ul>
+    <div class="bld-bar"><span></span></div><p class="muted">Probando combinaciones compatibles con precios de hoy…</p></div></div>`;
+}
+function withBuildAnim(el,title,compute,show){
+  if(reduceMotion()){ el.innerHTML='<div class="loading">Probando combinaciones…</div>'; setTimeout(()=>show(compute()),30); return; }
+  el.innerHTML=buildAnimHTML(title);
+  el.querySelectorAll('.bsvg .pp').forEach(g=>{ const i=BUILD_ORDER.indexOf(g.dataset.c); g.style.setProperty('--d',(i*0.16)+'s'); g.removeAttribute('tabindex'); g.removeAttribute('role'); g.removeAttribute('aria-label'); });
+  const tt=el.querySelector('.bsvg title'); if(tt) tt.remove();
+  const ba=el.querySelector('.bldanim'); if(ba){ const r=ba.getBoundingClientRect(); if(r.top>innerHeight*.55||r.top<0) ba.scrollIntoView({behavior:'smooth',block:'center'}); }
+  const t0=performance.now();
+  requestAnimationFrame(()=>setTimeout(()=>{ const r=compute(); const wait=Math.max(0,1900-(performance.now()-t0));
+    setTimeout(()=>{ const a=el.querySelector('.bldanim'); if(a){ a.classList.add('done'); setTimeout(()=>show(r,true),260); } else show(r,true); },wait); },60));
+}
 function generate(){
   const raw=+$('g-bud').value||0; const bud=CUR==='USD'?raw*rate():raw;
   const opt={bud,use:$('g-use').value,res:+$('g-res').value,cb:$('g-cpu').value,gb:$('g-gpu').value,ff:$('g-ff').value};
-  const {picks,minT}=computeGen(opt); track('generador');
+  withBuildAnim($('g-out'),'Armando tus opciones',()=>computeGen(opt),r=>showGen(r,opt));
+}
+function showGen({picks,minT},opt){ track('generador');
   if(!picks.length){ $('g-out').innerHTML=`<div class="card"><b>No alcanza el presupuesto.</b><p class="muted">${minT<Infinity?`Con los precios actuales en Chile, el equipo compatible más barato con estos filtros cuesta <b>${money(minT)}</b>. `:''}Prueba subir el presupuesto o quitar alguna preferencia.</p></div>`;; return; }
-  $('g-out').innerHTML=compareHTML(picks,opt);
+  $('g-out').innerHTML=compareHTML(picks,opt,{anim:true});
   bindCompareLoad($('g-out'),picks,opt.res);
 }
 
@@ -1975,8 +2111,8 @@ function wzSteps(){
 const BUD_PRESETS={office:[450000,600000,800000],work:[1000000,1500000,2200000],gaming:[800000,1100000,1500000,2200000],stream:[1000000,1400000,2000000,2800000]};
 function renderWizard(){
   const steps=wzSteps(); const i=Math.min(WZ.step,steps.length); const el=$('v-w');
-  if(i>=steps.length){ return renderWizardResult(); }
-  const st=steps[i];
+  if(i>=steps.length){ if(WZ.animDone) return renderWizardResult(); WZ.animDone=true; return withBuildAnim($('v-w'),'Armando tu PC',()=>0,()=>{ renderWizardResult(true); }); }
+  WZ.animDone=false; const st=steps[i];
   const prog=`<div class="wprog">${steps.map((_,k)=>`<span class="${k<i?'done':k===i?'on':''}"></span>`).join('')}</div><p class="muted" style="margin:0">Paso ${i+1} de ${steps.length}</p>`;
   let body;
   if(st.k==='bud'){
@@ -2007,7 +2143,7 @@ function partWhy(c,x,b,ans){
     case:`Gabinete ${x.type}: caben la placa, la tarjeta de video y el disipador.`,
     cool:`Mantiene fresco el procesador (este no trae disipador en la caja).`}[c]; }
 
-function renderWizardResult(){
+function renderWizardResult(anim){
   const a=WZ.ans, use=a.use||'gaming', res=a.res&&a.res!=='nose'?+a.res:1080;
   const gopt={bud:a.bud||1000000,use,res,cb:'',gb:'',ff:''};
   const {picks,minT}=computeGen(gopt);
@@ -2033,7 +2169,7 @@ function renderWizardResult(){
   el.innerHTML=`<div class="card wcard wres"><p class="muted" style="margin:0">Tu PC recomendado para ${usoTxt}</p>
     <h2 class="wq" style="margin-bottom:4px">${money(c.t)} <small class="muted" style="font-size:14px;font-weight:500">pagando por transferencia</small></h2>
     <p class="${nE?'':'st-ok'}" style="margin:6px 0 0">${nE?ico('alert')+' Revisa la compatibilidad en el armador.':ico('check')+' Todas las piezas son compatibles entre sí.'} Te sobran ${money((a.bud||0)-c.t)} del presupuesto.</p>
-    ${picks.length>1?`<p class="muted" style="margin:18px 0 10px">Te recomendamos la de mejor relación precio/rendimiento. Si quieres otra, ábrela en el armador desde su columna.</p>${compareHTML(picks,gopt,{rec:recIdx,bare:true})}`:''}
+    ${picks.length>1?`<p class="muted" style="margin:18px 0 10px">Te recomendamos la de mejor relación precio/rendimiento. Si quieres otra, ábrela en el armador desde su columna.</p>${compareHTML(picks,gopt,{rec:recIdx,bare:true,anim})}`:''}
     <h4>Tu PC recomendado en detalle</h4>
     ${exp}${work}
     <h4>Las piezas de tu PC</h4>
@@ -2302,7 +2438,7 @@ $('mb-st').onclick=()=>{ $('compat').scrollIntoView({behavior:'smooth',block:'st
 detectMode();
 $('t-b').onclick=()=>tab('b'); $('t-g').onclick=()=>tab('g'); $('t-u').onclick=()=>tab('u'); $('t-c').onclick=()=>{ tab('c'); renderCatalog(); try{ history.replaceState(null,'','#componentes'); }catch(e){} };
 document.querySelectorAll('#res button').forEach(x=>x.onclick=()=>{RES=+x.dataset.r; render();});
-$('g-go').onclick=()=>{ $('g-out').innerHTML='<div class="loading">Probando combinaciones…</div>'; setTimeout(generate,30); };
+$('g-go').onclick=()=>generate();
 $('clear').onclick=()=>{B={}; render();};
 function syncCur(){}
 $('copy').onclick=async()=>{ const lines=CATS.map(([c,l])=>{const x=get(B,c); return x?`${l}: ${x.n} — ${money(x.p)}`:null}).filter(Boolean);
@@ -2363,6 +2499,21 @@ boot();
   document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>{ try{localStorage.setItem('mcb-tema',b.dataset.t)}catch(e){} apply(b.dataset.t); }));
   if(mq){ const f=()=>{ if(d.dataset.pref==='auto') apply('auto'); }; mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f); }
   apply(d.dataset.pref||'auto');
+})();
+
+/* ===== efectos de interacción: onda al hacer clic y luz bajo el cursor ===== */
+(function(){
+  if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const RIP='.btn,.pick,.ci,.mbig,.mcard,.wopt,.tabs button,.chip,.seg button';
+  document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest(RIP); if(!t) return;
+    const r=t.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, cs=getComputedStyle(t);
+    if(cs.position==='static') t.style.position='relative'; if(cs.overflow!=='hidden') t.style.overflow='hidden';
+    const s=document.createElement('span'); s.className='rip'; s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    t.appendChild(s); setTimeout(()=>s.remove(),650); },{passive:true});
+  const SPOT='.mbig,.mcard,.wopt,.ci,.pick';
+  document.addEventListener('pointermove',e=>{ const t=e.target.closest&&e.target.closest(SPOT); if(!t) return;
+    if(!t.classList.contains('spot')) t.classList.add('spot');
+    const r=t.getBoundingClientRect(); t.style.setProperty('--mx',(e.clientX-r.left)+'px'); t.style.setProperty('--my',(e.clientY-r.top)+'px'); },{passive:true});
 })();
 </script>
 </body>
