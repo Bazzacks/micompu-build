@@ -244,10 +244,14 @@ body:not(.mobile) #c-res.na{display:none}
 .ci-b.big{height:8px;margin:3px 0 8px}
 .ci-i{grid-column:2/4;color:var(--mut);font-size:11px;display:flex;gap:12px}
 .ci-i span b{color:var(--txt);font-weight:600}
-.ci-i span.on{color:var(--acc)}.ci-i span.on b{color:var(--acc)}
+/* color por resolución: solo en los FPS */
+:root{--r1080:#2de2e6;--r1440:#ff4fa3;--r2160:#ffa24b}
+html[data-theme=light]{--r1080:#0b7a82;--r1440:#c8176f;--r2160:#b4530a}
+.fr1080{color:var(--r1080)!important}.fr1440{color:var(--r1440)!important}.fr2160{color:var(--r2160)!important}
+.br1080{background:var(--r1080)!important}.br1440{background:var(--r1440)!important}.br2160{background:var(--r2160)!important}
 .rk3{display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;font-size:13px}
 .rk3 .ci-b{margin:0;grid-column:auto}
-.rk3 .on{color:var(--acc);font-weight:600}
+.rk3 b{font:700 13px Inter,system-ui,sans-serif}
 .rk3>span:nth-child(3n){white-space:nowrap;text-align:right}
 .cdet{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow:auto;margin-top:12px}
 .cd-top{display:flex;justify-content:space-between;align-items:center}
@@ -1743,7 +1747,7 @@ function renderCatalog(){
   const L=catalogList(); const mx=Math.max(1,...DB[c].map(x=>perfOf(c,x,CV.res)||0));
   $('c-count').textContent=`${L.length.toLocaleString('es-CL')} ${L.length===1?'resultado':'resultados'}`;
   $('c-list').innerHTML=L.slice(0,CV.n).map(x=>{ const pv=perfOf(c,x,CV.res); const f=isPerfCat(c)?scoreOf(c,x):null;
-    return `<button class="ci ${CV.sel&&CV.sel.id===x.id&&CV.sel.cat===c?'on':''}" data-id="${x.id}">${pimg(x,112)}<span class="ci-n">${esc(x.n)}</span><span class="ci-p">${x.old?'<span class="oldtag">Descontinuado</span><small>sin venta</small>':`${money(x.p)}<small>${x.ns} tienda${x.ns>1?'s':''}</small>`}</span><span class="ci-s">${esc(shortSpec(c,x))}</span>${isPerfCat(c)?`<span class="ci-b"><span style="width:${pv/mx*100}%"></span></span><small class="ci-i">${[1080,1440,2160].map(r=>`<span class="${r==CV.res?'on':''}">${RESL[r]} <b>${f[r]}</b></span>`).join('')}<span>FPS prom.</span></small>`:''}</button>`; }).join('')+
+    return `<button class="ci ${CV.sel&&CV.sel.id===x.id&&CV.sel.cat===c?'on':''}" data-id="${x.id}">${pimg(x,112)}<span class="ci-n">${esc(x.n)}</span><span class="ci-p">${x.old?'<span class="oldtag">Descontinuado</span><small>sin venta</small>':`${money(x.p)}<small>${x.ns} tienda${x.ns>1?'s':''}</small>`}</span><span class="ci-s">${esc(shortSpec(c,x))}</span>${isPerfCat(c)?`<span class="ci-b"><span class="br${CV.res}" style="width:${pv/mx*100}%"></span></span><small class="ci-i">${[1080,1440,2160].map(r=>`<span>${RESL[r]} <b class="fr${r}">${f[r]}</b></span>`).join('')}<span>FPS prom.</span></small>`:''}</button>`; }).join('')+
     (L.length>CV.n?`<button class="btn sec" id="c-more" style="margin:8px 0">Mostrar más (${L.length-CV.n} restantes)</button>`:'')+
     (!L.length?`<p class="muted" style="padding:16px">Sin resultados con estos filtros.${CV.old?'':' Prueba marcando «Incluir descontinuados».'}<br><br>${repLink(c,CV.q)}</p>`:`<p class="muted" style="padding:8px 4px;text-align:center;font-size:13px">${repLink(c,'','¿No encuentras una pieza? Avísanos y la agregamos')}</p>`);
   $('c-list').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openDetail(c,b.dataset.id));
@@ -1770,7 +1774,7 @@ function rankInfo(c,x){ if(!isPerfCat(c)) return ''; const k=(y,r=CV.res)=>perfO
   const pos=all.filter(y=>k(y)>k(x)).length+1, n=all.length, mx=Math.max(...all.map(k));
   const val=all.slice().sort((a,b)=>k(b)/b.p-k(a)/a.p); const vpos=val.findIndex(y=>k(y)/y.p<=k(x)/x.p)+1;
   const bars=[1080,1440,2160].map(r=>{ const m=Math.max(...all.map(y=>k(y,r))), p=all.filter(y=>k(y,r)>k(x,r)).length+1;
-    return `<span class="${r==CV.res?'on':''}">${RESL[r]}</span><div class="ci-b big"><span style="width:${k(x,r)/m*100}%"></span></div><span class="${r==CV.res?'on':''}">${k(x,r)} FPS <small class="muted">#${p}</small></span>`; }).join('');
+    return `<span>${RESL[r]}</span><div class="ci-b big"><span class="br${r}" style="width:${k(x,r)/m*100}%"></span></div><span><b class="fr${r}">${k(x,r)} FPS</b> <small class="muted">#${p}</small></span>`; }).join('');
   return `<div class="rk"><div><small>Puesto en ${RESL[CV.res]}</small><b>#${pos}</b><span>de ${n} ${c==='cpu'?'modelos':'chips'} ${x.old?'a la venta':''}</span></div>${x.old?`<div><small>Equivale a</small><b style="font-size:15px">${(()=>{ const eq=all.filter(y=>!y.old).sort((a,b)=>Math.abs(k(a)-k(x))-Math.abs(k(b)-k(x)))[0]; return eq?esc(c==='gpu'?eq.chip:eq.n):'—'; })()}</b><span>el más parecido que se vende hoy</span></div>`:`<div><small>FPS por peso</small><b>#${vpos||n}</b><span>de ${n}</span></div>`}</div>
     <div class="rk"><div style="flex:1"><small>Puntuación en juegos (FPS promedio en 11 juegos${c==='cpu'?', con la tarjeta más potente':''})</small><div class="rk3" style="margin-top:6px">${bars}</div>
     ${c==='cpu'?`<small style="margin-top:8px">Multihilo ${x.mt} de 100 (edición, render)</small><div class="ci-b big"><span style="width:${x.mt}%;background:var(--acc2)"></span></div>`:''}</div></div>`; }
