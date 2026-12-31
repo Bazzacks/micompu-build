@@ -289,6 +289,11 @@ a.btn{text-decoration:none;display:inline-block}
 .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .mcard .mi{font-size:24px}
 .wcard{max-width:820px;margin:0 auto;padding:24px}
+.wcard.wres{max-width:1120px}
+.wres .cmpw{padding:0}.wres .cmph,.wres .cmps{padding-right:0}
+.cmp th.crec{box-shadow:inset 0 3px 0 var(--acc)}
+.recb{display:inline-flex;align-items:center;gap:4px;font:700 11px Inter,system-ui,sans-serif;color:var(--acc);margin-bottom:6px;width:100%}
+.recb svg{width:13px;height:13px}
 .wprog{display:flex;gap:6px;margin-bottom:6px}.wprog span{flex:1;height:5px;border-radius:3px;background:var(--panel2)}.wprog .done{background:#2f6b45}.wprog .on{background:var(--acc)}
 .wq{font-size:22px;margin:12px 0 16px}
 .wopts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -1151,7 +1156,7 @@ function rankColors(vals,better){ // better: 'high' | 'low'; devuelve un color p
 const MBTIER=ch=>/^[AH]/.test(ch||'')?1:/^B/.test(ch||'')?2:/^[XZ]/.test(ch||'')?3:0;
 const EFFR={'Sin certificación':0,White:1,Bronze:2,Silver:3,Gold:4,Platinum:5,Titanium:6};
 let CMP=null;
-function renderCompare(picks,opt){
+function compareHTML(picks,opt,o={}){ // o.rec: índice de la opción recomendada; o.bare: sin tarjeta envolvente
   const cols=picks.map(([c,lab],k)=>({c,lab,k})).sort((a,b)=>b.c.t-a.c.t); // de mayor a menor precio
   const res=opt.res, rl=RESL[res], games=opt.use!=='office';
   const info=cols.map(({c})=>{ const f=fpsFor(c.b,res), bn=bottleneck(c.b,res), cpu=get(c.b,'cpu');
@@ -1192,11 +1197,11 @@ function renderCompare(picks,opt){
   const row=m=>{ const cs=rankColors(m.vals,m.better); return `<tr><th>${m.lbl}</th>${m.vals.map((v,i)=>cell(cs[i],m.fmt(v,i))).join('')}</tr>`; };
   const prow=p=>{ const cs=rankColors(p.vals,'high'); return `<tr class="pr"><th>${p.l}</th>${p.items.map((x,i)=>cell(cs[i],x?`<span class="pn">${esc(x.n)}</span><small>${PM[p.k][1](x)}</small><small><a href="${esc(x.of[0][3])}" target="_blank" rel="noopener">${esc(x.of[0][0])}</a> · ${money(x.p)}</small>`:`<span class="muted">${p.k==='cool'?'Incluido con el procesador':'Gráficos integrados'}</span>`)).join('')}</tr>`; };
   const legend=Object.values(RANKPAL[Math.min(Math.max(cols.length,2),5)]);
-  $('g-out').innerHTML=`<div class="card cmpw">
+  return `<div class="${o.bare?'':'card '}cmpw">
     <div class="cmph"><h3 style="margin:0">Comparación de ${cols.length} opciones <span class="muted" style="font-weight:400;font-size:13px">· ordenadas de mayor a menor precio</span></h3>
       <div class="cmpleg">${legend.map((c,i)=>`<span><i style="background:${c}"></i>${i===0?'Mejor':i===legend.length-1?'Peor':''}</span>`).join('')}<span class="muted">· sin color = iguales</span></div></div>
     <div class="cmps"><table class="cmp">
-      <thead><tr><th></th>${cols.map(x=>`<th class="ch"><span class="tag">${x.lab}</span><b>${money(x.c.t)}</b><button class="btn sm" data-load="${x.k}">Abrir en el armador</button></th>`).join('')}</tr></thead>
+      <thead><tr><th></th>${cols.map(x=>`<th class="ch${x.k===o.rec?' crec':''}">${x.k===o.rec?`<span class="recb">${ico('star')} Recomendado para ti</span>`:''}<span class="tag">${x.lab}</span><b>${money(x.c.t)}</b><button class="btn sm" data-load="${x.k}">Abrir en el armador</button></th>`).join('')}</tr></thead>
       <tbody>
         <tr class="sep"><th colspan="${cols.length+1}">Resumen</th></tr>${R.map(row).join('')}
         <tr class="sep"><th colspan="${cols.length+1}">Piezas <span class="muted" style="font-weight:400">(el color compara la pieza: rendimiento, capacidad, gama o calidad)</span></th></tr>${parts.map(prow).join('')}
@@ -1204,13 +1209,14 @@ function renderCompare(picks,opt){
       </tbody></table></div>
     <p class="est" style="margin:10px 0 0">En cada fila, verde es la mejor opción y rojo la peor${cols.length>2?'; amarillo y naranjo quedan entre medio':''}. Precios de hoy en tiendas chilenas.</p></div>`;
 }
+function bindCompareLoad(root,picks,res){ root.querySelectorAll('[data-load]').forEach(bt=>bt.onclick=()=>{ B={...picks[+bt.dataset.load][0].b}; RES=res; tab('b'); render(); toast('Equipo cargado en el armador'); }); }
 function generate(){
   const raw=+$('g-bud').value||0; const bud=CUR==='USD'?raw*rate():raw;
   const opt={bud,use:$('g-use').value,res:+$('g-res').value,cb:$('g-cpu').value,gb:$('g-gpu').value,ff:$('g-ff').value};
   const {picks,minT}=computeGen(opt); track('generador');
   if(!picks.length){ $('g-out').innerHTML=`<div class="card"><b>No alcanza el presupuesto.</b><p class="muted">${minT<Infinity?`Con los precios actuales en Chile, el equipo compatible más barato con estos filtros cuesta <b>${money(minT)}</b>. `:''}Prueba subir el presupuesto o quitar alguna preferencia.</p></div>`;; return; }
-  renderCompare(picks,opt);
-  $('g-out').querySelectorAll('[data-load]').forEach(bt=>bt.onclick=()=>{ B={...picks[+bt.dataset.load][0].b}; RES=opt.res; tab('b'); render(); toast('Equipo cargado en el armador'); });
+  $('g-out').innerHTML=compareHTML(picks,opt);
+  bindCompareLoad($('g-out'),picks,opt.res);
 }
 
 /* three.js se carga aparte (vendor/three.min.js) solo al abrir «Aprender» */
@@ -1996,10 +2002,11 @@ function partWhy(c,x,b,ans){
     psu:`${x.w} W${GOODPSU(x)?' con certificación 80+ '+x.eff:''}: entrega energía estable con margen para el equipo (consume ~${power(b).load} W).`,
     case:`Gabinete ${x.type}: caben la placa, la tarjeta de video y el disipador.`,
     cool:`Mantiene fresco el procesador (este no trae disipador en la caja).`}[c]; }
-let WZPICK=0;
+
 function renderWizardResult(){
   const a=WZ.ans, use=a.use||'gaming', res=a.res&&a.res!=='nose'?+a.res:1080;
-  const {picks,minT}=computeGen({bud:a.bud||1000000,use,res,cb:'',gb:'',ff:''});
+  const gopt={bud:a.bud||1000000,use,res,cb:'',gb:'',ff:''};
+  const {picks,minT}=computeGen(gopt);
   const el=$('v-w');
   const restart='<button class="btn sec" id="w-restart">Empezar de nuevo</button>';
   if(!picks.length){
@@ -2011,20 +2018,19 @@ function renderWizardResult(){
     return;
   }
   // para principiantes recomendamos la opción de mejor relación precio/rendimiento, con la más potente como alternativa
-  const rec=picks.find(p=>p[1].startsWith('Mejor'))||picks[0], pow=picks[0];
-  const opts=[rec]; if(pow!==rec) opts.push(pow);
-  WZPICK=Math.min(WZPICK,opts.length-1);
-  const [c]=opts[WZPICK]; const b=c.b; const resl=RESL[res];
+  const rec=picks.find(p=>p[1].startsWith('Mejor'))||picks[0], recIdx=picks.indexOf(rec);
+  const [c]=rec; const b=c.b; const resl=RESL[res];
   const ff=fpsFor(b,res); const games=(WZ_GAMES[a.games]||WZ_GAMES.todo);
   const usoTxt={gaming:'jugar',stream:'jugar y transmitir',work:'editar y crear contenido',office:'estudiar, trabajar y navegar'}[use];
   const exp=use==='office'||use==='work'?'':`<h4>Cómo correrán tus juegos en ${resl}</h4><div class="wgames">${games.map(gi=>{ const f=ff[gi].f, [w,cl]=fpsWord(f); return `<div><span>${GAMES[gi].n.replace(/ \(.*\)$/,'')}</span><b class="${cl}">~${f} FPS</b><small class="${cl}">${w}</small></div>`; }).join('')}</div>`;
   const work=use==='work'?`<p>El procesador tiene un rendimiento multihilo de <b>${get(b,'cpu').mt} de 100</b> (edición y render)${get(b,'ram').cap>=32?' y lleva 32 GB de RAM o más, lo recomendable para editar.':'.'}</p>`:'';
   const nE=checks(b).filter(i=>i.t==='err').length;
   const stores=new Set(CATS.map(([k])=>get(b,k)).filter(Boolean).map(x=>x.of[0][0]));
-  el.innerHTML=`<div class="card wcard"><p class="muted" style="margin:0">Tu PC recomendado para ${usoTxt}</p>
+  el.innerHTML=`<div class="card wcard wres"><p class="muted" style="margin:0">Tu PC recomendado para ${usoTxt}</p>
     <h2 class="wq" style="margin-bottom:4px">${money(c.t)} <small class="muted" style="font-size:14px;font-weight:500">pagando por transferencia</small></h2>
-    ${opts.length>1?`<div class="seg" style="margin:8px 0"><button data-p="0" class="${WZPICK===0?'on':''}">Recomendado (mejor precio)</button><button data-p="1" class="${WZPICK===1?'on':''}">Más potente · ${money(opts[1][0].t)}</button></div>`:''}
     <p class="${nE?'':'st-ok'}" style="margin:6px 0 0">${nE?ico('alert')+' Revisa la compatibilidad en el armador.':ico('check')+' Todas las piezas son compatibles entre sí.'} Te sobran ${money((a.bud||0)-c.t)} del presupuesto.</p>
+    ${picks.length>1?`<p class="muted" style="margin:18px 0 10px">Te recomendamos la de mejor relación precio/rendimiento. Si quieres otra, ábrela en el armador desde su columna.</p>${compareHTML(picks,gopt,{rec:recIdx,bare:true})}`:''}
+    <h4>Tu PC recomendado en detalle</h4>
     ${exp}${work}
     <h4>Las piezas de tu PC</h4>
     <div class="wparts">${CATS.map(([k,l])=>{ const x=get(b,k); const e=EXPL[k];
@@ -2032,11 +2038,11 @@ function renderWizardResult(){
       return `<div class="wp"><span class="mi">${e.i}</span><div><small>${e.t} <button class="hlp" data-h="${k}" title="¿Qué es?">?</button></small><b>${esc(x.n)}</b><p>${partWhy(k,x,b,a)}</p><p class="wbuy"><a href="${esc(x.of[0][3])}" target="_blank" rel="noopener">${esc(x.of[0][0])}</a> · <b>${money(x.p)}</b></p></div></div>`; }).join('')}</div>
     <p class="est">Comprando cada pieza en la tienda más barata necesitas ${stores.size} tiendas. En el armador puedes ver qué tiendas tienen más piezas juntas, para pagar un solo despacho. Precios de hoy: revisa el stock antes de comprar.</p>
     <div class="wnav"><button class="btn" id="w-open">Ver y ajustar en el armador</button><button class="btn sec" id="w-back">← Cambiar respuestas</button>${restart}</div></div>`;
-  el.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{ WZPICK=+x.dataset.p; renderWizardResult(); });
+  bindCompareLoad(el,picks,res);
   el.querySelectorAll('.hlp').forEach(x=>x.onclick=()=>showHelp(x.dataset.h));
   $('w-open').onclick=()=>{ B={...b}; RES=res; render(); tab('b'); toast('Tu PC quedó cargado en el armador'); };
   $('w-back').onclick=()=>{ WZ.step=wzSteps().length-1; renderWizard(); };
-  $('w-restart').onclick=()=>{ WZ={step:0,ans:{}}; WZPICK=0; renderWizard(); };
+  $('w-restart').onclick=()=>{ WZ={step:0,ans:{}}; renderWizard(); };
 }
 function initMenu(){
   for(const k in EXPL) EXPL[k].i=catIco(k);
