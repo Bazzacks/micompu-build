@@ -41,6 +41,13 @@ jobs:
               d=json.load(open('lh.json'))
               print('\n## Lighthouse (teléfono)\n')
               for k,v in d['categories'].items(): print(f"- {v['title']}: **{round(v['score']*100)}**")
+              a=d['audits']
+              print('\nTiempos: '+' · '.join(f"{a[k]['title']}: {a[k].get('displayValue','')}" for k in ['first-contentful-paint','largest-contentful-paint','total-blocking-time','speed-index']))
+              for cat in ['best-practices','accessibility','seo']:
+                  bad=[a[r['id']] for r in d['categories'][cat]['auditRefs'] if r['weight']>0 and a[r['id']].get('score') is not None and a[r['id']]['score']<1]
+                  for x in bad:
+                      items=(x.get('details') or {}).get('items') or []
+                      print(f"- ({cat}) {x['title']}: " + '; '.join(str(i.get('description') or i.get('url') or i.get('source',{}).get('url','') if isinstance(i.get('source'),dict) else i.get('description') or i.get('url') or '')[:120] for i in items[:3]))
           except Exception as e:
               print(f'\nLighthouse no se pudo ejecutar: {e}')
           EOF
@@ -48,5 +55,7 @@ jobs:
         if: always()
         with:
           name: capturas-revision
-          path: capturas
+          path: |
+            capturas
+            lh.json
           retention-days: 14
