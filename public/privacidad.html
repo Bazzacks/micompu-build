@@ -5,6 +5,7 @@
 <link rel="canonical" href="https://micompu-build.web.app/privacidad">
 <link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0c0717">
+<script>(function(){var d=document.documentElement,p='auto';try{p=localStorage.getItem('mcb-tema')||'auto'}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)');d.dataset.theme=p==='auto'?(m&&m.matches?'light':'dark'):p})()</script>
 <style>
 :root{--bg:#0c0717;--panel:#160e26;--line:#352752;--txt:#f6eeff;--mut:#b9abd2;--acc:#ff4fa3;--acc2:#2de2e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 0% -8%,rgba(255,79,163,.18),transparent 60%),var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif}
@@ -14,8 +15,11 @@ p,li{color:var(--txt)}.muted{color:var(--mut)}a{color:var(--acc2)}ul{padding-lef
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
 footer{text-align:center;padding:24px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 .back{display:inline-block;margin-top:24px;background:linear-gradient(100deg,#ff4fa3,#ff7a59,#ffc24b);color:#2a0717;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px}
+html[data-theme=light]{--bg:#f6f2fb;--panel:#fff;--line:#ddd2ec;--txt:#1d1038;--mut:#5c4f76;--acc:#d01f7c;--acc2:#0b7a82;color-scheme:light}
+html[data-theme=light] body{background:radial-gradient(900px 420px at 0% -8%,rgba(255,79,163,.10),transparent 60%),var(--bg)}
+header img{display:block}html[data-theme=light] .lgd{display:none}html:not([data-theme=light]) .lgl{display:none}
 </style></head>
-<body><header><a href="/" aria-label="MiCompu Build: ir al inicio"><img src="/img/horizontal-120.webp" alt="MiCompu Build" width="132" height="48" style="height:48px;width:auto;display:block"></a></header><main>
+<body><header><a href="/" aria-label="MiCompu Build: ir al inicio"><img class="lgd" src="/img/horizontal-120.webp" alt="MiCompu Build" width="132" height="48" style="height:48px;width:auto"><img class="lgl" src="/img/horizontal-120-claro.webp" alt="MiCompu Build" width="132" height="48" style="height:48px;width:auto"></a></header><main>
 <h1>Política de privacidad</h1><p class="muted">Última actualización: 30 de diciembre de 2026</p>
 <div class="box">En resumen: MiCompu Build no te pide crear una cuenta, no usa cookies y no vende ni comparte datos. Tus armados se guardan solo en tu navegador. Si nos avisas de una pieza que falta, guardamos únicamente lo que escribiste sobre esa pieza.</div>
 
