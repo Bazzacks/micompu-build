@@ -1,0 +1,52 @@
+# Revisión completa del sitio en línea: errores de código, visualización, flujos principales y Lighthouse.
+# Corre después de cada publicación y cuando la lances a mano (pestaña Actions → Revisar sitio → Run workflow).
+# El informe queda en el resumen de la ejecución y las capturas como archivo descargable.
+name: Revisar sitio
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Dirección a revisar
+        default: https://micompu-build.web.app
+  workflow_run:
+    workflows: [Publicar en Firebase]
+    types: [completed]
+jobs:
+  revisar:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      URL: ${{ inputs.url || 'https://micompu-build.web.app' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar navegador
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Esperar a que la publicación se vea en la red
+        run: sleep 30
+      - name: Revisar páginas, flujos y visualización
+        run: python3 scripts/revisar_sitio.py --url "$URL" --capturas capturas | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Lighthouse (teléfono)
+        if: always()
+        run: |
+          npx -y lighthouse@12 "$URL" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lh.json || true
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          try:
+              d=json.load(open('lh.json'))
+              print('\n## Lighthouse (teléfono)\n')
+              for k,v in d['categories'].items(): print(f"- {v['title']}: **{round(v['score']*100)}**")
+          except Exception as e:
+              print(f'\nLighthouse no se pudo ejecutar: {e}')
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-revision
+          path: capturas
+          retention-days: 14
