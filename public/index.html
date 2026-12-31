@@ -567,6 +567,14 @@ body.mobile .theme{margin-left:auto}
 .bld-steps li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative}
 .bld-bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-bottom:8px}
 .bld-bar span{display:block;height:100%;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.bld-ok{display:none;flex-direction:column;align-items:flex-start;gap:10px}
+.bldanim.ready .bld-ok{display:flex}
+.bldanim.ready .bld-steps,.bldanim.ready .bld-bar,.bldanim.ready .bld-txt>p.muted{display:none}
+.okc{width:64px;height:64px}
+.okc circle{fill:color-mix(in srgb,var(--ok) 16%,transparent);stroke:var(--ok);stroke-width:3}
+.okc path{fill:none;stroke:var(--ok);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.bld-okt{margin:0;font:600 16px "Space Grotesk",system-ui,sans-serif;color:var(--txt)}
+@media(max-width:640px){.bld-ok{align-items:center;text-align:center;width:100%}.bldanim.ready .bld-txt h3{text-align:center}}
 .bld-scan{position:absolute;left:6%;right:6%;height:3px;top:0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(45,226,230,.9),transparent);opacity:0;z-index:2}
 @media(max-width:640px){.bldanim{grid-template-columns:1fr;justify-items:center;text-align:left;padding:20px 16px}.bsvg{max-width:180px}.bld-txt{width:100%}}
 @media (prefers-reduced-motion: no-preference){
@@ -649,6 +657,15 @@ body.mobile .theme{margin-left:auto}
   @keyframes dotOn{to{transform:scale(1)}}
   .bld-bar span{animation:fill 1.85s cubic-bezier(.4,.1,.2,1) forwards}
   @keyframes fill{to{transform:scaleX(1)}}
+  .bldanim.ready .okc{animation:okPop .5s cubic-bezier(.2,.9,.3,1.5) both}
+  .okc circle{stroke-dasharray:146;stroke-dashoffset:146}.bldanim.ready .okc circle{animation:draw .5s ease-out forwards}
+  .okc path{stroke-dasharray:36;stroke-dashoffset:36}.bldanim.ready .okc path{animation:draw .35s ease-out .4s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes okPop{0%{transform:scale(.5);opacity:0}100%{transform:none;opacity:1}}
+  .bldanim.ready .bld-okt{animation:secIn .4s ease-out .45s both}
+  .bldanim.ready .bld-go{animation:secIn .4s ease-out .6s both,ctaGlow 3s ease-in-out 1s infinite}
+  .bldanim.ready .bld-glow{animation:none;opacity:.9;background:radial-gradient(circle,rgba(74,222,128,.32),rgba(45,226,230,.12) 55%,transparent 70%)}
+  .bldanim.ready .bld-scan{display:none}
   .bldanim.done{animation:bldOut .26s ease-in forwards}
   .bldanim.done .bsvg{animation:caseFlash .26s ease-in}
   @keyframes bldOut{to{opacity:0;transform:scale(.98)}}
@@ -1346,7 +1363,16 @@ function withBuildAnim(el,title,compute,show){
   const ba=el.querySelector('.bldanim'); if(ba){ const r=ba.getBoundingClientRect(); if(r.top>innerHeight*.55||r.top<0) ba.scrollIntoView({behavior:'smooth',block:'center'}); }
   const t0=performance.now();
   requestAnimationFrame(()=>setTimeout(()=>{ const r=compute(); const wait=Math.max(0,1900-(performance.now()-t0));
-    setTimeout(()=>{ const a=el.querySelector('.bldanim'); if(a){ a.classList.add('done'); setTimeout(()=>show(r,true),260); } else show(r,true); },wait); },60));
+    setTimeout(()=>{ const a=el.querySelector('.bldanim'); if(!a) return show(r,true);
+      const n=r&&r.picks?r.picks.length:0;
+      a.classList.add('ready'); const h=a.querySelector('.bld-txt h3'); if(h) h.textContent=title==='Armando tu PC'?'¡Tu PC está armado!':'¡Opciones listas!';
+      a.querySelector('.bld-txt').insertAdjacentHTML('beforeend',`<div class="bld-ok">
+        <svg viewBox="0 0 52 52" class="okc" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L38 19"/></svg>
+        <p class="bld-okt">${r&&r.picks&&!n?'Revisa el resultado':n>1?`Encontramos ${n} opciones compatibles para ti`:'Todas las piezas son compatibles entre sí'}</p>
+        <button class="btn big bld-go">Ver opciones</button></div>`);
+      const go=a.querySelector('.bld-go'); go.focus({preventScroll:true});
+      go.onclick=()=>{ a.classList.add('done'); setTimeout(()=>show(r,true),260); };
+    },wait); },60));
 }
 function generate(){
   const raw=+$('g-bud').value||0; const bud=CUR==='USD'?raw*rate():raw;
