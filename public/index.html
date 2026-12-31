@@ -50,9 +50,11 @@ main{max-width:1320px;margin:0 auto;padding:20px 24px 60px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .card h3{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.row{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:156px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}
-.row label{color:var(--mut);font-weight:600;font-size:13px}
+.row label{color:var(--mut);font-weight:600;font-size:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+.row label .lt{grid-column:1}.row label select{grid-column:1}
+.row label .pimg{grid-column:2;grid-row:1/3}
 .pick{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--txt);text-align:left;cursor:pointer;font:14px Inter;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick:hover{border-color:var(--acc)}
 .pick.empty{color:var(--mut)}
@@ -230,16 +232,17 @@ a{color:var(--acc2)}
 body:not(.mobile) #c-res.na{display:none}
 .cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
 .clist{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 230px);overflow:auto;padding-right:4px}
-.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);cursor:pointer;font:inherit}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);cursor:pointer;font:inherit}
 .ci:hover{border-color:#3b4655}.ci.on{border-color:var(--acc);background:var(--panel2)}
-.ci-n{font-weight:600;font-size:14px}
-.ci-p{grid-column:2;grid-row:1/3;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ci-n{font-weight:600;font-size:14px;grid-column:2}
+.ci>.pimg{grid-column:1;grid-row:1/3;width:56px;height:56px;align-self:start}
+.ci-p{grid-column:3;grid-row:1/3;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .ci-p small{display:block;color:var(--mut);font-weight:400;font-size:11px}
-.ci-s{color:var(--mut);font-size:12px;grid-column:1}
-.ci-b{grid-column:1/3;height:5px;background:var(--bg);border-radius:3px;overflow:hidden;margin-top:6px}
+.ci-s{color:var(--mut);font-size:12px;grid-column:2}
+.ci-b{grid-column:2/4;height:5px;background:var(--bg);border-radius:3px;overflow:hidden;margin-top:6px}
 .ci-b span{display:block;height:100%;background:var(--acc);border-radius:3px}
 .ci-b.big{height:8px;margin:3px 0 8px}
-.ci-i{grid-column:1/3;color:var(--mut);font-size:11px;display:flex;gap:12px}
+.ci-i{grid-column:2/4;color:var(--mut);font-size:11px;display:flex;gap:12px}
 .ci-i span b{color:var(--txt);font-weight:600}
 .ci-i span.on{color:var(--acc)}.ci-i span.on b{color:var(--acc)}
 .rk3{display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;font-size:13px}
@@ -250,6 +253,9 @@ body:not(.mobile) #c-res.na{display:none}
 .cd-top{display:flex;justify-content:space-between;align-items:center}
 .cd-back{display:none}
 .cd-n{font-size:20px;margin:8px 0 10px;line-height:1.25}
+.cd-img{display:flex;justify-content:center;margin:10px 0 4px}
+.cd-img .pimg{width:220px;height:220px;padding:10px;border-radius:14px}
+.cd-img:has(.pimg.err){display:none}
 .cd-pr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border-radius:10px;padding:12px}
 .cd-pr b{font:700 22px "Space Grotesk",system-ui,sans-serif;display:block}
 .cd-pr small{color:var(--mut);font-size:12px}
@@ -338,7 +344,7 @@ body.mobile .card h3{flex-wrap:wrap}
 body.mobile input,body.mobile select,body.mobile textarea{font-size:16px}
 /* armador */
 body.mobile .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0}
-body.mobile .row label{grid-column:1;display:flex;align-items:center;gap:8px}
+body.mobile .row label{grid-column:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body.mobile .row label br{display:none}
 body.mobile .row label select{margin:0!important}
 body.mobile .row .pr{grid-column:2;grid-row:1;align-self:center;font-weight:600}
@@ -414,6 +420,7 @@ body.mobile .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 
 body.mobile .chip{flex:0 0 auto}
 body.mobile .cdet{display:none;position:fixed;inset:0;top:0;max-height:none;z-index:16;margin:0;border-radius:0;border:0;padding:12px 14px calc(80px + env(safe-area-inset-bottom));padding-top:calc(12px + env(safe-area-inset-top))}
 body.mobile .cdet.open{display:block}
+body.mobile .card.cdet{background:var(--bg)}
 body.mobile .cd-back{display:inline-block}
 body.mobile.cd-lock{overflow:hidden}
 body.mobile .cd-act{width:100%}body.mobile .cd-act .btn{flex:1;text-align:center;padding:10px}
@@ -532,6 +539,11 @@ html[data-theme=light] .lgd{display:none}html:not([data-theme=light]) .lgl{displ
 .theme button[aria-pressed=true]{background:var(--grad);color:#2a0717}
 .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.mobile .theme{margin-left:auto}
+/* fotos de SoloTodo */
+.pimg{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;border:1px solid var(--line);flex:none;display:block}
+.pimg.err{background:var(--panel2);opacity:.6;padding:9px}
+.row .pimg.err{display:none}
+.pimg.ph{visibility:visible;background:var(--panel2)}
 </style>
 </head>
 <body>
@@ -780,6 +792,10 @@ try{const s=JSON.parse(localStorage.getItem('armapc4')||'{}');SAVED=s.bs||null;R
 const save=()=>{try{ const bs={}; for(const k in B){ if(k==='ramq'||k==='fanq') bs[k]=B[k]; else { const x=IDX[k]&&IDX[k][B[k]]; if(x&&x.sid) bs[k]=x.sid; } } localStorage.setItem('armapc4',JSON.stringify({bs,r:RES})) }catch(e){}};
 const rate=()=>1;
 const K=1000; // umbrales: ~1 USD expresado en CLP
+const PIMG='https://publicapi.solotodo.com/products/';
+const pimg=(x,px,cls='')=>x&&x.sid?`<img class="pimg ${cls}" src="${PIMG}${x.sid}/picture/?width=${px}&height=${px}" alt="" width="${px/2}" height="${px/2}" loading="lazy" decoding="async">`:'';
+const PIMG_PH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a998c4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M21 16l-5-5-8 8'/%3E%3C/svg%3E";
+document.addEventListener('error',e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains('pimg')&&!t.classList.contains('err')){ t.classList.add('err'); t.src=PIMG_PH; } },true);
 const money=c=>CUR==='USD'?'US$'+Math.round(c/rate()).toLocaleString('en-US'):'$'+Math.round(c).toLocaleString('es-CL');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1004,7 +1020,7 @@ function renderPlan(){
 function renderParts(){
   const none=!CATS.some(([c])=>get(B,c));
   $('parts').innerHTML=(none?`<div class="bempty"><p><b>Tu armado está vacío.</b> Elige cada pieza tocando su casilla, o deja que te armemos uno.</p><button class="btn sm" data-goto="g">Generar por presupuesto</button><button class="btn sec sm" data-goto="w">Paso a paso</button></div>`:'')+CATS.map(([c,l])=>{ const sel=get(B,c);
-    return `<div class="row"><label>${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button>${QK[c]&&sel?`<br><select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar" aria-label="Quitar">${ico('x')}</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
+    return `<div class="row"><label><span class="lt">${l}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span>${sel?pimg(sel,96):''}${QK[c]&&sel?`<select id="${QK[c]}" style="margin-top:4px;padding:3px 6px;font-size:12px">${(c==='ram'?[1,2,4]:[1,2,3,4,5,6]).map(q=>`<option value="${q}" ${(B[QK[c]]||1)===q?'selected':''}>${q} ${c==='fan'&&IDX.fan[B.fan]?.pk>1?(q>1?'packs':'pack'):(q>1?'unidades':'unidad')}</option>`).join('')}</select>`:''}</label><button class="pick ${sel?'':'empty'}" data-c="${c}"><span class="pico">${PICO[c]}</span><span class="pname">${sel?`<span style="display:flex;gap:5px;flex-wrap:wrap">${brandsOf(c,sel).map(brandChip).join('')}</span><b>${esc(sel.n)}</b>`:`<span>${c==='cool'?'Ninguno / incluido con el CPU':c==='gpu'?'Ninguna (gráficos integrados)':'Elegir '+l.toLowerCase()+'…'}</span>`}</span></button><div class="pr">${sel?(sel.old?'<small class="muted">la tengo</small>':money(sel.p))+`<button class="x" data-x="${c}" title="Quitar" aria-label="Quitar">${ico('x')}</button>`:'—'}</div>${sel?`<div class="spec">${specOf(c,sel)}<br>${sel.old?'<span class="oldtag">Descontinuada</span> Ya no se vende: se cuenta como pieza que ya tienes (no suma al total).</div>':`Más barato en <a href="${esc(sel.of[0][3])}" target="_blank" rel="noopener">${esc(sel.of[0][0])}</a>: ${money(sel.of[0][1])} transferencia · ${money(sel.of[0][2])} tarjeta · <button class="lnk" data-tog="${c}">${OPEN[c]?'ocultar':'ver'} ${sel.ns} tienda${sel.ns>1?'s':''}</button></div>${OPEN[c]?`<div class="stl">${sel.of.map(o=>`<div><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a><span>${money(o[1])} transf. · ${money(o[2])} tarjeta</span></div>`).join('')}${sel.ns>sel.of.length?`<div><span>y ${sel.ns-sel.of.length} tienda(s) más, más caras</span></div>`:''}</div>`:''}`}`:''}</div>`; }).join('');
   $('parts').querySelectorAll('[data-goto]').forEach(bt=>bt.onclick=()=>goSection(bt.dataset.goto));
   $('parts').querySelectorAll('[data-tog]').forEach(bt=>bt.onclick=()=>{OPEN[bt.dataset.tog]=!OPEN[bt.dataset.tog]; renderParts();});
   $('parts').querySelectorAll('.pick').forEach(bt=>bt.onclick=()=>openPicker(bt.dataset.c));
@@ -1721,7 +1737,7 @@ function renderCatalog(){
   const L=catalogList(); const mx=Math.max(1,...DB[c].map(x=>perfOf(c,x,CV.res)||0));
   $('c-count').textContent=`${L.length.toLocaleString('es-CL')} ${L.length===1?'resultado':'resultados'}`;
   $('c-list').innerHTML=L.slice(0,CV.n).map(x=>{ const pv=perfOf(c,x,CV.res); const f=isPerfCat(c)?scoreOf(c,x):null;
-    return `<button class="ci ${CV.sel&&CV.sel.id===x.id&&CV.sel.cat===c?'on':''}" data-id="${x.id}"><span class="ci-n">${esc(x.n)}</span><span class="ci-p">${x.old?'<span class="oldtag">Descontinuado</span><small>sin venta</small>':`${money(x.p)}<small>${x.ns} tienda${x.ns>1?'s':''}</small>`}</span><span class="ci-s">${esc(shortSpec(c,x))}</span>${isPerfCat(c)?`<span class="ci-b"><span style="width:${pv/mx*100}%"></span></span><small class="ci-i">${[1080,1440,2160].map(r=>`<span class="${r==CV.res?'on':''}">${RESL[r]} <b>${f[r]}</b></span>`).join('')}<span>FPS prom.</span></small>`:''}</button>`; }).join('')+
+    return `<button class="ci ${CV.sel&&CV.sel.id===x.id&&CV.sel.cat===c?'on':''}" data-id="${x.id}">${pimg(x,112)}<span class="ci-n">${esc(x.n)}</span><span class="ci-p">${x.old?'<span class="oldtag">Descontinuado</span><small>sin venta</small>':`${money(x.p)}<small>${x.ns} tienda${x.ns>1?'s':''}</small>`}</span><span class="ci-s">${esc(shortSpec(c,x))}</span>${isPerfCat(c)?`<span class="ci-b"><span style="width:${pv/mx*100}%"></span></span><small class="ci-i">${[1080,1440,2160].map(r=>`<span class="${r==CV.res?'on':''}">${RESL[r]} <b>${f[r]}</b></span>`).join('')}<span>FPS prom.</span></small>`:''}</button>`; }).join('')+
     (L.length>CV.n?`<button class="btn sec" id="c-more" style="margin:8px 0">Mostrar más (${L.length-CV.n} restantes)</button>`:'')+
     (!L.length?`<p class="muted" style="padding:16px">Sin resultados con estos filtros.${CV.old?'':' Prueba marcando «Incluir descontinuados».'}<br><br>${repLink(c,CV.q)}</p>`:`<p class="muted" style="padding:8px 4px;text-align:center;font-size:13px">${repLink(c,'','¿No encuentras una pieza? Avísanos y la agregamos')}</p>`);
   $('c-list').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openDetail(c,b.dataset.id));
@@ -1807,6 +1823,7 @@ function openDetail(c,id,silent){
   CV.sel={cat:c,id};
   const d=$('c-det');
   d.innerHTML=`<div class="cd-top"><button class="btn sec sm cd-back" id="c-back">${ico('back')} Volver</button><span class="tag">${CAT_LBL[c]}<button class="hlp" data-h="${c}" title="¿Qué es?">?</button></span></div>
+    <div class="cd-img">${pimg(x,440)}</div>
     <h2 class="cd-n">${esc(x.n)}</h2>
     ${x.old?`<div class="cd-pr"><div><b><span class="oldtag" style="font-size:13px">Descontinuado</span></b><small>Ya no se vende en tiendas chilenas. Sirve para saber cuánto rinde y con qué es compatible si ya lo tienes.</small></div>
       <div class="cd-act"><button class="btn" id="c-add">Agregar al armador (ya lo tengo)</button></div></div>`:`<div class="cd-pr"><div><b>${money(x.p)}</b><small>transferencia en ${esc(x.of[0][0])} · ${money(x.of[0][2])} con tarjeta</small></div>
